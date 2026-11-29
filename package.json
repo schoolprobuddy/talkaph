@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "node --test",
+    "indexnow": "node scripts/indexnow.mjs",
     "check:export": "bash scripts/check-export-ready.sh .",
     "preview": "next build && wrangler dev --port 8787",
     "deploy": "next build && wrangler deploy",

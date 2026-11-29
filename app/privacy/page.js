@@ -1,12 +1,52 @@
 import Link from "next/link";
+import SiteFooter from "../../components/SiteFooter";
 import { pageMetadata } from "../../lib/seo";
 
 export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    "How talkaPH handles your data, cookies, Google AdSense, and affiliate links. No account is needed to learn.",
+    "How talkaPH handles analytics, Google AdSense, affiliate links, and the email you send through the contact, waitlist, and download forms.",
   path: "/privacy",
 });
+
+const sections = [
+  {
+    title: "1. Who this covers",
+    body: "talkaPH (talkaph.com) is a free phrase site for Tagalog, Cebuano, and Ilonggo, plus a waitlist and a contact form. You can listen to every free phrase without an account and without giving your name. This page says what happens when you do get in touch, and what third parties may set when you browse.",
+  },
+  {
+    title: "2. What you can send us",
+    body: "The contact form asks for your email and a message, and optionally your name. The contribute form asks for a language, a phrase or a note, and optionally your name. The waitlist for Meet the Filipino Family, and the free 10-phrase download, ask for an email and optionally a name. We store that text so we can reply, review a suggested phrase, tell the waitlist when the pack is on sale, or know who asked for the download. We do not ask for a password.",
+  },
+  {
+    title: "3. Where form submissions are stored",
+    body: "Form submissions are stored in a Cloudflare D1 database attached to the site, together with the time and a hash of the IP address. The hash is used only to limit how many submissions one address can send in an hour. We do not sell the list. To ask for a copy or a deletion, email hello@talkaph.com from the same address you used on the form.",
+  },
+  {
+    title: "4. Cookies and analytics",
+    body: "Pages load Google Analytics (measurement ID G-MYMFYS2P5Z). Google may set cookies and receive pages visited, a general location, browser type, and how long a visit lasted. You can refuse analytics cookies in your browser. The phrase pages themselves do not set an account cookie.",
+  },
+  {
+    title: "5. Google AdSense",
+    body: "We use Google AdSense to show ads. The AdSense client on these pages is ca-pub-6818717676578570, and ads.txt names the same publisher. Google may use cookies and web beacons to choose ads from your visits here and on other sites. You can turn off personalised ads at adssettings.google.com. Ads are not a condition of using the phrase pages.",
+  },
+  {
+    title: "6. Affiliate links",
+    body: "Some guides may link to travel sites we have joined as an affiliate, including Klook, GetYourGuide, and Booking.com. If you book through one of those links we may earn a commission. The price you pay is set by that site, not by talkaPH. Those companies have their own privacy policies, and a click leaves talkaph.com. An affiliate relationship is not a recommendation of every tour they sell.",
+  },
+  {
+    title: "7. Email we send",
+    body: "If you join the waitlist or request the free download, we use that email to send the file or the launch note you asked for. If you write through the contact form, we use it to reply. You can ask us to stop by emailing hello@talkaph.com.",
+  },
+  {
+    title: "8. Children",
+    body: "The phrase pages are written for a general audience. The forms are not aimed at children under 13, and we do not knowingly keep a child's email. If you believe a child has sent one, email hello@talkaph.com and we will delete it.",
+  },
+  {
+    title: "9. Changes",
+    body: "When this policy changes, the date at the top of the page changes with it. The previous version is replaced on this URL.",
+  },
+];
 
 export default function PrivacyPage() {
   return (
@@ -22,7 +62,7 @@ export default function PrivacyPage() {
         </Link>
         <Link href="/learn" style={{
           background: "#fbbf24", color: "#0f172a", padding: "0.5rem 1.25rem",
-          borderRadius: "999px", fontWeight: "700", textDecoration: "none", fontSize: "0.9rem"
+          borderRadius: "999px", fontWeight: "700", textDecoration: "none", fontSize: "0.9rem",
         }}>
           Start Learning
         </Link>
@@ -32,68 +72,24 @@ export default function PrivacyPage() {
         <h1 style={{ fontSize: "clamp(1.8rem, 4vw, 3rem)", fontWeight: "900", marginBottom: "0.5rem" }}>
           Privacy Policy
         </h1>
-        <p style={{ color: "#64748b", fontSize: "0.9rem", marginBottom: "3rem" }}>
-          Last updated: June 2026
+        <p style={{ color: "#64748b", fontSize: "0.9rem", marginBottom: "2.5rem" }}>
+          Last updated: November 2026
         </p>
-
-        {[
-          {
-            title: "1. Introduction",
-            body: "Welcome to talkaPH (talkaph.com). We are committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you visit our website."
-          },
-          {
-            title: "2. Information We Collect",
-            body: "talkaPH is a free language learning website. We do not require you to create an account or provide personal information to use the site. We may collect non-personal information automatically through analytics tools, including pages visited, time spent on the site, browser type, and general location (country/region)."
-          },
-          {
-            title: "3. Cookies",
-            body: "We may use cookies and similar tracking technologies to improve your experience on our site. Third-party services such as Google Analytics and Google AdSense may also place cookies on your device. You can control cookies through your browser settings."
-          },
-          {
-            title: "4. Google AdSense",
-            body: "We use Google AdSense to display advertisements on our site. Google AdSense may use cookies and web beacons to serve ads based on your prior visits to our website or other websites. You may opt out of personalized advertising by visiting Google's Ad Settings at adssettings.google.com."
-          },
-          {
-            title: "5. Third-Party Links",
-            body: "Our website may contain links to third-party websites such as travel affiliate partners (Klook, Booking.com, GetYourGuide). We are not responsible for the privacy practices of these third-party sites and encourage you to review their privacy policies."
-          },
-          {
-            title: "6. Data Security",
-            body: "We take reasonable measures to protect the information on our site. However, no method of transmission over the internet is 100% secure, and we cannot guarantee absolute security."
-          },
-          {
-            title: "7. Children's Privacy",
-            body: "talkaPH is intended for general audiences. We do not knowingly collect personal information from children under the age of 13. If you believe a child has provided us with personal information, please contact us."
-          },
-          {
-            title: "8. Changes to This Policy",
-            body: "We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated date. We encourage you to review this page periodically."
-          },
-          {
-            title: "9. Contact Us",
-            body: "If you have any questions about this Privacy Policy, please contact us at: hello@talkaph.com"
-          },
-        ].map(({ title, body }) => (
-          <div key={title} style={{ marginBottom: "2rem" }}>
-            <h2 style={{ color: "#fbbf24", fontWeight: "700", fontSize: "1rem", marginBottom: "0.5rem" }}>
-              {title}
-            </h2>
-            <p style={{ color: "#94a3b8", lineHeight: 1.8, fontSize: "0.95rem" }}>
-              {body}
-            </p>
+        {sections.map(({ title, body }) => (
+          <div key={title} style={{ marginBottom: "1.75rem" }}>
+            <h2 style={{ color: "#fbbf24", fontWeight: "700", fontSize: "1.05rem", marginBottom: "0.45rem" }}>{title}</h2>
+            <p style={{ color: "#94a3b8", lineHeight: 1.8, fontSize: "0.98rem", margin: 0 }}>{body}</p>
           </div>
         ))}
-
-        <div style={{ marginTop: "3rem", paddingTop: "2rem", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
-          <Link href="/" style={{ color: "#fbbf24", textDecoration: "none", fontSize: "0.9rem" }}>
-            ← Back to talkaPH
-          </Link>
+        <div style={{ marginBottom: "1.75rem" }}>
+          <h2 style={{ color: "#fbbf24", fontWeight: "700", fontSize: "1.05rem", marginBottom: "0.45rem" }}>10. Contact</h2>
+          <p style={{ color: "#94a3b8", lineHeight: 1.8, fontSize: "0.98rem", margin: 0 }}>
+            Email <a href="mailto:hello@talkaph.com" style={{ color: "#fbbf24" }}>hello@talkaph.com</a>
+            {" "}or use the <Link href="/contact" style={{ color: "#fbbf24" }}>contact form</Link>.
+          </p>
         </div>
       </section>
-
-      <footer style={{ textAlign: "center", padding: "2rem", color: "#334155", fontSize: "0.8rem" }}>
-        2026 talkaPH - Learn Filipino languages
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

@@ -1,4 +1,6 @@
 "use client";
+import SiteFooter from "../../components/SiteFooter";
+import { GuidesStrip } from "../../components/RelatedGuides";
 import { useState } from "react";
 import Link from "next/link";
 
@@ -344,17 +346,17 @@ export default function LearnPage() {
           ))}
         </div>
       </section>
-
-      <footer style={{ textAlign: "center", padding: "2rem 1rem", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-        <nav style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "1.5rem", marginBottom: "1rem" }}>
-          <Link href="/" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>🏠 Home</Link>
-          <Link href="/blog" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Blog</Link>
-          <Link href="/about" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>About</Link>
-          <Link href="/privacy" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Privacy Policy</Link>
-          <a href="https://www.facebook.com/profile.php?id=61591506690001" target="_blank" rel="noopener noreferrer" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Facebook</a>  
-        </nav>
-        <p style={{ color: "#475569", fontSize: "0.8rem", margin: 0 }}>© 2026 talkaPH - Learn Filipino languages</p>
-      </footer>
+      <GuidesStrip
+        title="Phrase guides"
+        guides={[
+          { href: "/blog/tagalog-christmas-phrases", title: "Tagalog Christmas phrases" },
+          { href: "/blog/tagalog-new-year-phrases", title: "Tagalog New Year phrases" },
+          { href: "/blog/tagalog-phrases-for-ofw-families", title: "Tagalog for OFW families" },
+          { href: "/blog/cebuano-phrases-for-cebu-trip", title: "Cebuano for a Cebu trip" },
+          { href: "/blog/ilonggo-phrases-iloilo-bacolod", title: "Ilonggo for Iloilo and Bacolod" },
+        ]}
+      />
+      <SiteFooter />
     </main>
   );
 }

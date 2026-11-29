@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SiteFooter from "../components/SiteFooter";
 import { pageMetadata } from "../lib/seo";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from "../lib/site";
 
@@ -40,7 +41,7 @@ export default function Home() {
           <span style={{ color: "#fbbf24" }}>the way it&apos;s spoken</span>
         </h1>
         <p style={{ fontSize: "1.2rem", color: "#94a3b8", maxWidth: "540px", lineHeight: 1.7, marginBottom: "2.5rem" }}>
-          Not just Tagalog. Learn Cebuano and Ilonggo too — the real languages of the Philippines, with native audio from a Filipino voice.
+          Not just Tagalog. Learn Cebuano and Ilonggo too — the real languages of the Philippines. Cebuano and Ilonggo clips are a native speaker. Tagalog clips are an AI voice, and every line has a play button.
         </p>
         <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", justifyContent: "center" }}>
           <Link href="/learn" style={{
@@ -61,7 +62,7 @@ export default function Home() {
       {/* Language Cards */}
       <section style={{ padding: "3rem 2rem", maxWidth: "900px", margin: "0 auto", width: "100%" }}>
         <p style={{ textAlign: "center", color: "#64748b", fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "2px", marginBottom: "2rem" }}>
-          3 Languages · 270+ Phrases · Native Audio
+          3 Languages · 270+ Phrases · Free Audio
         </p>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1rem" }}>
           {[
@@ -84,17 +85,27 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer style={{ textAlign: "center", padding: "2rem 1rem", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-        <nav style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "1.5rem", marginBottom: "1rem" }}>
-          <Link href="/learn" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Learn</Link>
-          <Link href="/blog" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Blog</Link>
-          <Link href="/about" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>About</Link>
-          <Link href="/privacy" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Privacy Policy</Link>
-          <a href="https://www.facebook.com/profile.php?id=61591506690001" target="_blank" rel="noopener noreferrer" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Facebook</a>
-        </nav>
-        <p style={{ color: "#334155", fontSize: "0.8rem", margin: 0 }}>© 2026 talkaPH · Learn Filipino languages</p>
-      </footer>
+      <section style={{ padding: "0 2rem 3rem", maxWidth: "900px", margin: "0 auto", width: "100%" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1rem" }}>
+          <Link href="/blog/tagalog-christmas-phrases" style={{ textDecoration: "none", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(251,191,36,0.3)", borderRadius: "1rem", padding: "1.25rem" }}>
+            <div style={{ color: "#fbbf24", fontWeight: "800", marginBottom: "0.35rem" }}>Maligayang Pasko</div>
+            <div style={{ color: "#94a3b8", fontSize: "0.9rem", lineHeight: 1.5 }}>Tagalog Christmas phrases, from Simbang Gabi to Noche Buena.</div>
+          </Link>
+          <Link href="/blog/tagalog-new-year-phrases" style={{ textDecoration: "none", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(56,189,248,0.3)", borderRadius: "1rem", padding: "1.25rem" }}>
+            <div style={{ color: "#38bdf8", fontWeight: "800", marginBottom: "0.35rem" }}>Manigong Bagong Taon</div>
+            <div style={{ color: "#94a3b8", fontSize: "0.9rem", lineHeight: 1.5 }}>Tagalog New Year phrases for midnight and Media Noche.</div>
+          </Link>
+          <Link href="/packs/meet-the-filipino-family" style={{ textDecoration: "none", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(16,185,129,0.3)", borderRadius: "1rem", padding: "1.25rem" }}>
+            <div style={{ color: "#34d399", fontWeight: "800", marginBottom: "0.35rem" }}>Meet the Filipino Family</div>
+            <div style={{ color: "#94a3b8", fontSize: "0.9rem", lineHeight: 1.5 }}>55 phrases in three languages. US$14.99, or US$11.99 for the waitlist.</div>
+          </Link>
+          <Link href="/free/meeting-the-filipino-family" style={{ textDecoration: "none", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: "1rem", padding: "1.25rem" }}>
+            <div style={{ color: "#e2e8f0", fontWeight: "800", marginBottom: "0.35rem" }}>Free 10-phrase sampler</div>
+            <div style={{ color: "#94a3b8", fontSize: "0.9rem", lineHeight: 1.5 }}>Greetings for meeting the family, in Tagalog, Cebuano, and Ilonggo.</div>
+          </Link>
+        </div>
+      </section>
+      <SiteFooter />
     </main>
   );
 }
