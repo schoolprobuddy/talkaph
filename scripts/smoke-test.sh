@@ -220,7 +220,7 @@ else
   fail=$((fail+1))
 fi
 sampler=$(curl -s "$BASE/free/meeting-the-filipino-family")
-if [[ "$sampler" == *"Send me the 10 phrases"* && "$sampler" != *"gumroad.com"* && "$sampler" != *"DRAFT"* ]]; then
+if [[ "$sampler" == *"Send me the 10 phrases"* && "$sampler" == *"Hindi po"* && "$sampler" == *"Gutom na ako"* && "$sampler" != *"Mano po"* && "$sampler" != *"Masarap po ito"* && "$sampler" != *"gumroad.com"* && "$sampler" != *"DRAFT"* ]]; then
   echo "PASS sampler uses email capture and does not say DRAFT"
   pass=$((pass+1))
 else

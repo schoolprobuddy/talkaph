@@ -14,12 +14,12 @@ export const metadata = pageMetadata({
 const PHRASES = [
   ["Good morning (to elders)", "Magandang umaga po", "Maayong buntag", "Maayong aga sa inyo", "Say it as you walk in. Add po in Tagalog for anyone older."],
   ["How are you? (polite, to a group)", "Kumusta po kayo?", "Kumusta man mo?", "Kamusta kamo?", "The polite plural you covers the whole room."],
-  ["Mano po", "Mano po", "Mano po", "Mano po", "Take an elder's right hand and touch the back of it lightly to your forehead. No clip yet in any of the three languages."],
+  ["No (respectful)", "Hindi po", "Dili", "Indi", "In Tagalog, Hindi po is the gentle no. Use it with anyone older."],
   ["Nice to meet you", "Masaya po akong makilala kayo", "Nalipay ko nga nakaila nimo", "Nalipay ako nga nakilala ta ka", "Smile. A slight nod is enough."],
   ["Thank you very much", "Maraming salamat po", "Salamat kaayo", "Salamat gid", "For the food, the welcome, and the gifts."],
   ["Yes (respectful)", "Opo", "Oo", "Oo", "Opo is the respectful Tagalog yes. Use it with Lola and Lolo."],
   ["Lola, Lolo, Tita, Tito", "Lola, Lolo, Tita, Tito", "Lola, Lolo, Tita, Tito", "Lola, Lolo, Tita, Tito", "Call elders by title, not by first name alone."],
-  ["This is delicious", "Masarap po ito", "Lami ni", "Namit ni", "Tagalog has no clip yet for Masarap po ito. Cebuano and Ilonggo do."],
+  ["I'm hungry", "Gutom na ako", "Gigutom na ko", "Ginagutom na ako", "Useful at the table. In Tagalog, add po for elders: Gutom na po ako."],
   ["Take care", "Ingat po kayo", "Pag-amping", "Halong ka", "Said when anyone leaves."],
   ["See you again", "Magkita po tayo ulit", "Magkita ta pag-usab", "Kitaay ta liwat", "Tagalog has no clip yet for Magkita po tayo ulit. Cebuano and Ilonggo do."],
 ];
