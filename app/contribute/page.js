@@ -1,9 +1,8 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-
-const SUPABASE_URL = "https://giwjutrehtfhpvrmnjsy.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_O90JRnbTVfuKsPhaluH3yw_qppVg72k";
+import { Honeypot, postForm } from "../../components/EmailForm";
+import SiteFooter from "../../components/SiteFooter";
 
 const LANGUAGES = ["Tagalog", "Cebuano", "Ilonggo", "Other / Not sure"];
 const TYPES = [
@@ -22,6 +21,7 @@ export default function ContributePage() {
     notes: "",
     submitter_name: "",
   });
+  const [hp, setHp] = useState("");
   const [status, setStatus] = useState("idle"); // idle | loading | success | error
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -43,34 +43,22 @@ export default function ContributePage() {
     setErrorMsg("");
 
     try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/contributions`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_ANON_KEY,
-          "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
-          "Prefer": "return=minimal",
-        },
-        body: JSON.stringify({
-          language: form.language,
-          type: form.type,
-          word_or_phrase: form.word_or_phrase || null,
-          english_meaning: form.english_meaning || null,
-          notes: form.notes || null,
-          submitter_name: form.submitter_name || null,
-          status: "pending",
-        }),
+      await postForm({
+        kind: "contribute",
+        language: form.language,
+        type: form.type,
+        word_or_phrase: form.word_or_phrase,
+        english_meaning: form.english_meaning,
+        notes: form.notes,
+        submitter_name: form.submitter_name,
+        hp_field: hp,
       });
-
-      if (!res.ok) {
-        const err = await res.text();
-        throw new Error(err);
-      }
 
       setStatus("success");
       setForm({ language: "", type: "", word_or_phrase: "", english_meaning: "", notes: "", submitter_name: "" });
+      setHp("");
     } catch (err) {
-      setErrorMsg("Something went wrong. Please try again.");
+      setErrorMsg(err instanceof Error && err.message ? err.message : "Something went wrong. Please try again.");
       setStatus("error");
     }
   };
@@ -133,7 +121,8 @@ export default function ContributePage() {
             </div>
           </div>
         ) : (
-          <div style={{ background: "rgba(255,255,255,0.05)", borderRadius: "1.25rem", padding: "2rem" }}>
+          <div data-form-endpoint="/api/forms" style={{ background: "rgba(255,255,255,0.05)", borderRadius: "1.25rem", padding: "2rem", position: "relative" }}>
+            <Honeypot value={hp} onChange={setHp} />
 
             {/* Language */}
             <div style={{ marginBottom: "1.5rem" }}>
@@ -257,15 +246,7 @@ export default function ContributePage() {
         )}
       </section>
 
-      <footer style={{ textAlign: "center", padding: "2rem 1rem", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-        <nav style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "1.5rem", marginBottom: "1rem" }}>
-          <Link href="/" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>🏠 Home</Link>
-          <Link href="/learn" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>🌐 All Languages</Link>
-          <Link href="/about" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>About</Link>
-          <Link href="/privacy" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Privacy Policy</Link>
-        </nav>
-        <p style={{ color: "#475569", fontSize: "0.8rem", margin: 0 }}>© 2026 talkaPH - Learn Filipino languages</p>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

@@ -1,0 +1,39 @@
+# talkaPH
+
+> Learn Filipino the way it's spoken. Free phrases with audio in Tagalog, Cebuano (Bisaya), and Ilonggo (Hiligaynon).
+
+talkaPH (https://talkaph.com) teaches the phrases people actually use. The phrase pages are free and do not need an account. Cebuano and Ilonggo clips are recorded by a native speaker. Tagalog clips use an AI voice (ElevenLabs). A paid download, Meet the Filipino Family, is offered from this site; until its Gumroad link is set, the button joins a waitlist.
+
+## Languages
+
+- [Tagalog phrases](https://talkaph.com/learn/tagalog): Greetings, numbers, family, food, directions, and everyday phrases, with a play button on each clip.
+- [Cebuano phrases](https://talkaph.com/learn/cebuano): Bisaya for Cebu, Bohol, and much of Mindanao. Native-speaker audio.
+- [Ilonggo phrases](https://talkaph.com/learn/ilonggo): Hiligaynon for Iloilo, Bacolod, and Western Visayas. Native-speaker audio.
+- [Choose a language](https://talkaph.com/learn): Tagalog, Cebuano, and Ilonggo together.
+
+## Guides
+
+- [Tagalog Christmas phrases](https://talkaph.com/blog/tagalog-christmas-phrases): Maligayang Pasko, Noche Buena, Simbang Gabi, and family greetings.
+- [Tagalog New Year phrases](https://talkaph.com/blog/tagalog-new-year-phrases): Manigong Bagong Taon, Media Noche, and the midnight table.
+- [Tagalog phrases for tourists](https://talkaph.com/blog/tagalog-phrases-for-tourists): Greetings, food, jeepneys, and markets.
+- [Tagalog phrases for OFW families](https://talkaph.com/blog/tagalog-phrases-for-ofw-families): Video calls, elders, and visits home.
+- [Cebuano phrases for a Cebu trip](https://talkaph.com/blog/cebuano-phrases-for-cebu-trip): Bisaya for greetings, markets, and food.
+- [Ilonggo phrases for Iloilo and Bacolod](https://talkaph.com/blog/ilonggo-phrases-iloilo-bacolod): Hiligaynon for Western Visayas.
+
+## Downloads
+
+- [10 phrases for meeting the Filipino family](https://talkaph.com/free/meeting-the-filipino-family): Free sampler in Tagalog, Cebuano, and Ilonggo, with 37 clips. Two lines are text only: Ilonggo "Halong kamo" and Tagalog "Magkita po tayo ulit". The PDF and audio are free, pay what you want, at https://talkaphshop.gumroad.com/l/10-phrases-filipino-family.
+- [Meet the Filipino Family](https://talkaph.com/packs/meet-the-filipino-family): 55 phrases in each of the three languages, 85 clips, cultural tips, and four role-play scenes. US$14.99, launch week US$11.99 with code WAITLIST. Buy on Gumroad when that link is set; otherwise join the waitlist.
+
+## Site
+
+- [Home](https://talkaph.com/)
+- [About](https://talkaph.com/about): Who builds talkaPH, how audio is recorded, and how phrases are checked.
+- [Contact](https://talkaph.com/contact): hello@talkaph.com
+- [Blog](https://talkaph.com/blog)
+- [Privacy](https://talkaph.com/privacy): AdSense, affiliate links, and the email forms.
+- [Contribute a phrase](https://talkaph.com/contribute)
+
+## Optional
+
+Recording tools at /record, /record-tagalog, and /record-cebuano are private and are not for citation.

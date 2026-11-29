@@ -1,4 +1,6 @@
 "use client";
+import SiteFooter from "../../components/SiteFooter";
+import { GuidesStrip } from "../../components/RelatedGuides";
 import { useState } from "react";
 import Link from "next/link";
 
@@ -111,7 +113,7 @@ const ALL_PHRASES = [
   { tl: "Maayong gab-i", en: "Good evening", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_gr_maayong_gabi.mp3" },
   { tl: "Salamat", en: "Thank you", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_gr_salamat.mp3" },
   { tl: "Salamat gid", en: "Thank you very much", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_gr_salamat_gid.mp3" },
-  { tl: "Oo", en: "Yes", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "fix_064_oo.mp3" },
+  { tl: "Oo / Huo", en: "Yes. The clip says Oo.", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "fix_064_oo.mp3" },
   { tl: "Indi", en: "No", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_indi.mp3" },
   { tl: "Palangga ko ikaw", en: "I love you", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_expr_006_palangga_ko_ikaw.mp3" },
   // ILONGGO - Numbers
@@ -142,7 +144,7 @@ const ALL_PHRASES = [
   { tl: "Balik lang", en: "Come back again", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_custom_balik_lang.mp3" },
   { tl: "Kitaay ta liwat", en: "See you again", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_custom_kitaay_ta_liwat.mp3" },
   { tl: "Malakat nako", en: "I'm leaving now", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_custom_malakat_nako.mp3" },
-  { tl: "Halong ka", en: "Take care", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_custom_halong_ka.mp3" },
+  { tl: "Halong kamo", en: "Take care, all of you. Say it when you're leaving a group, like heading home after a family visit.", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo" },
   { tl: "Taga diin ka?", en: "Where are you from? / Where do you live?", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_custom_taga_diin_ka.mp3" },
   { tl: "Gahod", en: "Noisy", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_custom_gahod.mp3" },
   { tl: "Diin ka makadto?", en: "Where are you going?", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_custom_diin_ka_makadto.mp3" },
@@ -269,17 +271,22 @@ export default function LearnPage() {
                       borderBottom: "1px solid rgba(255,255,255,0.05)",
                       display: "flex", alignItems: "center", gap: "0.75rem",
                     }}>
-                      <button
-                        onClick={() => playAudio(p.audio)}
-                        style={{
-                          background: `${p.langColor}20`,
-                          border: `1px solid ${p.langColor}40`,
-                          borderRadius: "50%", width: "32px", height: "32px",
-                          cursor: "pointer", color: p.langColor,
-                          fontSize: "13px", display: "inline-flex",
-                          alignItems: "center", justifyContent: "center", flexShrink: 0
-                        }}
-                      >🔊</button>
+                      {p.audio ? (
+                        <button
+                          onClick={() => playAudio(p.audio)}
+                          aria-label="Play audio"
+                          style={{
+                            background: `${p.langColor}20`,
+                            border: `1px solid ${p.langColor}40`,
+                            borderRadius: "50%", width: "32px", height: "32px",
+                            cursor: "pointer", color: p.langColor,
+                            fontSize: "13px", display: "inline-flex",
+                            alignItems: "center", justifyContent: "center", flexShrink: 0
+                          }}
+                        >🔊</button>
+                      ) : (
+                        <span style={{ width: "32px", flexShrink: 0 }} />
+                      )}
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ fontWeight: "700", color: "#e2e8f0", fontSize: "0.95rem" }}>{p.tl}</div>
                         <div style={{ color: "#94a3b8", fontSize: "0.82rem" }}>{p.en}</div>
@@ -344,17 +351,17 @@ export default function LearnPage() {
           ))}
         </div>
       </section>
-
-      <footer style={{ textAlign: "center", padding: "2rem 1rem", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-        <nav style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "1.5rem", marginBottom: "1rem" }}>
-          <Link href="/" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>🏠 Home</Link>
-          <Link href="/blog" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Blog</Link>
-          <Link href="/about" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>About</Link>
-          <Link href="/privacy" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Privacy Policy</Link>
-          <a href="https://www.facebook.com/profile.php?id=61591506690001" target="_blank" rel="noopener noreferrer" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Facebook</a>  
-        </nav>
-        <p style={{ color: "#475569", fontSize: "0.8rem", margin: 0 }}>© 2026 talkaPH - Learn Filipino languages</p>
-      </footer>
+      <GuidesStrip
+        title="Phrase guides"
+        guides={[
+          { href: "/blog/tagalog-christmas-phrases", title: "Tagalog Christmas phrases" },
+          { href: "/blog/tagalog-new-year-phrases", title: "Tagalog New Year phrases" },
+          { href: "/blog/tagalog-phrases-for-ofw-families", title: "Tagalog for OFW families" },
+          { href: "/blog/cebuano-phrases-for-cebu-trip", title: "Cebuano for a Cebu trip" },
+          { href: "/blog/ilonggo-phrases-iloilo-bacolod", title: "Ilonggo for Iloilo and Bacolod" },
+        ]}
+      />
+      <SiteFooter />
     </main>
   );
 }

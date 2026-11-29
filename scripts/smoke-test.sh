@@ -45,6 +45,11 @@ PAGES=(
   /blog/tagalog-phrases-for-ofw-families
   /blog/cebuano-phrases-for-cebu-trip
   /blog/ilonggo-phrases-iloilo-bacolod
+  /blog/tagalog-christmas-phrases
+  /blog/tagalog-new-year-phrases
+  /contact
+  /free/meeting-the-filipino-family
+  /packs/meet-the-filipino-family
   /contribute
   /learn
   /learn/cebuano
@@ -67,7 +72,9 @@ check /favicon.ico 200
 check /apple-touch-icon.png 200 image/png
 check /this-page-does-not-exist 404 text/html
 check /learn/not-a-language 404 text/html
-check /contact 404 text/html
+check /llms.txt 200 text/plain
+check /downloads/10-phrases-meeting-the-filipino-family.pdf 200 application/pdf
+check /downloads/10-phrases-meeting-the-filipino-family-audio.zip 200 application/zip
 # This repo does not generate an OG image. The live site 404s this path too.
 check /opengraph-image 404
 
@@ -98,6 +105,11 @@ for loc in \
   "https://talkaph.com/blog/tagalog-phrases-for-ofw-families" \
   "https://talkaph.com/blog/cebuano-phrases-for-cebu-trip" \
   "https://talkaph.com/blog/ilonggo-phrases-iloilo-bacolod" \
+  "https://talkaph.com/blog/tagalog-christmas-phrases" \
+  "https://talkaph.com/blog/tagalog-new-year-phrases" \
+  "https://talkaph.com/contact" \
+  "https://talkaph.com/free/meeting-the-filipino-family" \
+  "https://talkaph.com/packs/meet-the-filipino-family" \
   "https://talkaph.com/contribute" \
   "https://talkaph.com/learn" \
   "https://talkaph.com/learn/cebuano" \
@@ -165,33 +177,114 @@ check_page_tags /blog/tagalog-phrases-for-tourists "https://talkaph.com/blog/tag
 check_page_tags /blog/tagalog-phrases-for-ofw-families "https://talkaph.com/blog/tagalog-phrases-for-ofw-families" 0
 check_page_tags /blog/cebuano-phrases-for-cebu-trip "https://talkaph.com/blog/cebuano-phrases-for-cebu-trip" 0
 check_page_tags /blog/ilonggo-phrases-iloilo-bacolod "https://talkaph.com/blog/ilonggo-phrases-iloilo-bacolod" 0
+check_page_tags /blog/tagalog-christmas-phrases "https://talkaph.com/blog/tagalog-christmas-phrases" 0
+check_page_tags /blog/tagalog-new-year-phrases "https://talkaph.com/blog/tagalog-new-year-phrases" 0
+check_page_tags /contact "https://talkaph.com/contact" 0
+check_page_tags /about "https://talkaph.com/about" 0
+check_page_tags /privacy "https://talkaph.com/privacy" 0
+check_page_tags /free/meeting-the-filipino-family "https://talkaph.com/free/meeting-the-filipino-family" 0
+check_page_tags /packs/meet-the-filipino-family "https://talkaph.com/packs/meet-the-filipino-family" 0
 check_page_tags /contribute "https://talkaph.com/contribute" 0
 check_page_tags /record "https://talkaph.com/record" 1
 
-# Contribute form is client-side. Confirm the built page still posts to the
-# same Supabase table. Do not print the publishable key.
-contrib_ok=0
-html=$(curl -s "$BASE/contribute")
-if [[ "$html" == *"giwjutrehtfhpvrmnjsy.supabase.co"* && "$html" == *"/rest/v1/contributions"* ]]; then
-  contrib_ok=1
-else
-  while IFS= read -r src; do
-    case "$src" in
-      /*)
-        js=$(curl -s "$BASE$src")
-        if [[ "$js" == *"giwjutrehtfhpvrmnjsy.supabase.co"* && "$js" == *"/rest/v1/contributions"* ]]; then
-          contrib_ok=1
-          break
-        fi
-        ;;
-    esac
-  done < <(printf '%s' "$html" | grep -oE 'src="[^"]+"' | sed -E 's/^src="//; s/"$//')
-fi
-if [ "$contrib_ok" = "1" ]; then
-  echo "PASS /contribute still posts to the Supabase contributions endpoint"
+# Forms post to the Worker at /api/forms. The old Supabase host must be gone.
+form_page() { # path needle
+  local html
+  html=$(curl -s "$BASE$1")
+  if [[ "$html" == *'data-form-endpoint="/api/forms"'* && "$html" != *"supabase.co"* ]]; then
+    echo "PASS $1 posts to /api/forms"
+    pass=$((pass+1))
+  else
+    echo "FAIL $1 form endpoint"
+    fail=$((fail+1))
+  fi
+  if [[ "$html" == *"href=\"/contact\""* && "$html" == *"href=\"/privacy\""* && "$html" == *"href=\"/about\""* && "$html" == *"href=\"/blog\""* ]]; then
+    echo "PASS $1 footer links"
+    pass=$((pass+1))
+  else
+    echo "FAIL $1 footer links"
+    fail=$((fail+1))
+  fi
+}
+form_page /contribute
+form_page /contact
+form_page /packs/meet-the-filipino-family
+
+SAMPLER_HREF="https://talkaphshop.gumroad.com/l/10-phrases-filipino-family"
+pack=$(curl -s "$BASE/packs/meet-the-filipino-family")
+if [[ "$pack" == *"Join the waitlist"* && "$pack" != *"Buy on Gumroad"* && "$pack" == *"$SAMPLER_HREF"* && "$pack" == *"US\$14.99"* && "$pack" == *"WAITLIST"* && "$pack" == *"85 clips"* && "$pack" == *"Halong kamo"* && "$pack" == *"Oo / Huo"* && "$pack" != *"new_il_custom_halong_ka.mp3"* ]]; then
+  echo "PASS pack page keeps the waitlist and links the sampler to Gumroad"
   pass=$((pass+1))
 else
-  echo "FAIL /contribute is missing the Supabase contributions request"
+  echo "FAIL pack page CTA"
+  fail=$((fail+1))
+fi
+sampler=$(curl -s "$BASE/free/meeting-the-filipino-family")
+if [[ "$sampler" == *"Get it free on Gumroad"* && "$sampler" == *"href=\"$SAMPLER_HREF\""* && "$sampler" != *"data-form-endpoint"* && "$sampler" == *"Hindi po"* && "$sampler" == *"Gutom na ako"* && "$sampler" == *"Oo / Huo"* && "$sampler" == *"Halong kamo"* && "$sampler" == *"37 clips"* && "$sampler" != *"Mano po"* && "$sampler" != *"Masarap po ito"* && "$sampler" != *"DRAFT"* && "$sampler" != *"new_il_custom_halong_ka.mp3"* && "$sampler" == *"href=\"/contact\""* ]]; then
+  echo "PASS sampler button links to Gumroad"
+  pass=$((pass+1))
+else
+  echo "FAIL sampler page"
+  fail=$((fail+1))
+fi
+
+about=$(curl -s "$BASE/about")
+if [[ "$about" == *"New Zealand"* && "$about" == *"hello@talkaph.com"* && "$about" == *"ElevenLabs"* && "$about" != *"voice actor"* ]]; then
+  echo "PASS /about explains who and how audio works"
+  pass=$((pass+1))
+else
+  echo "FAIL /about copy"
+  fail=$((fail+1))
+fi
+privacy=$(curl -s "$BASE/privacy")
+if [[ "$privacy" == *"AdSense"* && "$privacy" == *"Klook"* && "$privacy" == *"GetYourGuide"* && "$privacy" == *"Booking.com"* && "$privacy" == *"waitlist"* ]]; then
+  echo "PASS /privacy covers ads, affiliates, and the waitlist"
+  pass=$((pass+1))
+else
+  echo "FAIL /privacy copy"
+  fail=$((fail+1))
+fi
+
+for guide in /blog/tagalog-christmas-phrases /blog/tagalog-new-year-phrases; do
+  html=$(curl -s "$BASE$guide")
+  if [[ "$html" == *"FAQPage"* && "$html" == *"/learn/tagalog"* ]]; then
+    echo "PASS $guide FAQPage and Tagalog link"
+    pass=$((pass+1))
+  else
+    echo "FAIL $guide FAQ or learn link"
+    fail=$((fail+1))
+  fi
+done
+
+llms=$(curl -s "$BASE/llms.txt")
+if [[ "$llms" == *"https://talkaph.com/learn/tagalog"* && "$llms" == *"tagalog-christmas-phrases"* && "$llms" == *"meet-the-filipino-family"* ]]; then
+  echo "PASS /llms.txt"
+  pass=$((pass+1))
+else
+  echo "FAIL /llms.txt"
+  fail=$((fail+1))
+fi
+
+key=""
+for f in "$ROOT"/public/*.txt; do
+  [ -f "$f" ] || continue
+  base=$(basename "$f" .txt)
+  body=$(tr -d '\r\n' < "$f")
+  if [ "$base" = "$body" ] && [[ "$base" =~ ^[A-Za-z0-9-]{8,128}$ ]]; then
+    key=$base
+  fi
+done
+if [ -n "$key" ]; then
+  got=$(curl -s "$BASE/$key.txt" | tr -d '\r\n')
+  if [ "$got" = "$key" ]; then
+    echo "PASS /$key.txt IndexNow key"
+    pass=$((pass+1))
+  else
+    echo "FAIL IndexNow key file"
+    fail=$((fail+1))
+  fi
+else
+  echo "FAIL no IndexNow key in public/"
   fail=$((fail+1))
 fi
 
@@ -216,9 +309,43 @@ check_redir "/blog/tagalog-phrases-for-tourists/?q=1" 308 "/blog/tagalog-phrases
 check_redir /blog/tagalog-phrases-for-ofw-families/ 308 /blog/tagalog-phrases-for-ofw-families
 check_redir "/blog/cebuano-phrases-for-cebu-trip/?q=1" 308 "/blog/cebuano-phrases-for-cebu-trip?q=1"
 check_redir /blog/ilonggo-phrases-iloilo-bacolod/ 308 /blog/ilonggo-phrases-iloilo-bacolod
+check_redir "/blog/tagalog-christmas-phrases/?q=1" 308 "/blog/tagalog-christmas-phrases?q=1"
+check_redir /blog/tagalog-new-year-phrases/ 308 /blog/tagalog-new-year-phrases
+check_redir /contact/ 308 /contact
+check_redir "/packs/meet-the-filipino-family/?q=1" 308 "/packs/meet-the-filipino-family?q=1"
+check_redir /free/meeting-the-filipino-family/ 308 /free/meeting-the-filipino-family
 check_redir /record-cebuano/ 308 /record-cebuano
 
 # Cache headers from public/_headers.
+check /fix_079_maayong_aga_sa_inyo.mp3 200 audio/mpeg
+# The Ilonggo learn page is a client component, so the filename lives in its script.
+clip_name="fix_079_maayong_aga_sa_inyo.mp3"
+clip_ok=0
+ilo=$(curl -s "$BASE/learn/ilonggo")
+if [[ "$ilo" == *"$clip_name"* ]]; then
+  clip_ok=1
+else
+  while IFS= read -r src; do
+    case "$src" in
+      /*)
+        js=$(curl -s "$BASE$src")
+        if [[ "$js" == *"$clip_name"* ]]; then
+          clip_ok=1
+          break
+        fi
+        ;;
+    esac
+  done < <(printf '%s' "$ilo" | grep -oE 'src="[^"]+\.js"' | sed -E 's/^src="//; s/"$//')
+fi
+pack_audio=$(curl -s "$BASE/packs/meet-the-filipino-family")
+if [ "$clip_ok" = "1" ] && [[ "$pack_audio" == *"$clip_name"* ]]; then
+  echo "PASS Maayong aga sa inyo uses the confirmed clip name"
+  pass=$((pass+1))
+else
+  echo "FAIL Maayong aga sa inyo clip name"
+  fail=$((fail+1))
+fi
+
 check_header /tl_001_kamusta_ka.mp3 Cache-Control "max-age=604800"
 check_header /tl_001_kamusta_ka.mp3 Content-Type "audio/mpeg"
 check_header /ads.txt X-Content-Type-Options "nosniff"
@@ -257,6 +384,11 @@ check /blog/tagalog-phrases-for-tourists.txt 200 text/plain
 check /blog/tagalog-phrases-for-ofw-families.txt 200 text/plain
 check /blog/cebuano-phrases-for-cebu-trip.txt 200 text/plain
 check /blog/ilonggo-phrases-iloilo-bacolod.txt 200 text/plain
+check /blog/tagalog-christmas-phrases.txt 200 text/plain
+check /blog/tagalog-new-year-phrases.txt 200 text/plain
+check /contact.txt 200 text/plain
+check /packs/meet-the-filipino-family.txt 200 text/plain
+check /free/meeting-the-filipino-family.txt 200 text/plain
 check /contribute.txt 200 text/plain
 check /index.txt 200 text/plain
 check /__next._head.txt 200 text/plain

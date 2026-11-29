@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { RelatedGuides } from "../../../components/RelatedGuides";
+import SiteFooter from "../../../components/SiteFooter";
 import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = pageMetadata({
@@ -178,7 +180,7 @@ export default function TagalogPhrasesForTouristsPage() {
               Ready to hear these phrases? 🔊
             </p>
             <p style={{ color: "#94a3b8", fontSize: "0.9rem", margin: "0.25rem 0 0" }}>
-              270+ phrases with native audio in Tagalog, Cebuano, and Ilonggo.
+              270+ phrases with audio in Tagalog, Cebuano, and Ilonggo.
             </p>
           </div>
           <Link href="/learn/tagalog" style={{
@@ -189,19 +191,16 @@ export default function TagalogPhrasesForTouristsPage() {
             Start learning free →
           </Link>
         </div>
+        <RelatedGuides
+          learn={{ href: "/learn/tagalog", label: "Tagalog phrases" }}
+          guides={[
+            { href: "/blog/tagalog-phrases-for-ofw-families", title: "Tagalog phrases for OFW families" },
+            { href: "/blog/tagalog-christmas-phrases", title: "Tagalog Christmas phrases" },
+            { href: "/blog/cebuano-phrases-for-cebu-trip", title: "Cebuano phrases for a Cebu trip" },
+          ]}
+        />
       </article>
-
-      <footer style={{ textAlign: "center", padding: "2rem 1rem", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-        <nav style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "1.5rem", marginBottom: "1rem" }}>
-          <Link href="/" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>🏠 Home</Link>
-          <Link href="/learn" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Learn</Link>
-          <Link href="/blog" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Blog</Link>
-          <Link href="/about" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>About</Link>
-          <Link href="/privacy" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Privacy Policy</Link>
-          <a href="https://www.facebook.com/profile.php?id=61591506690001" target="_blank" rel="noopener noreferrer" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Facebook</a>    
-        </nav>
-        <p style={{ color: "#475569", fontSize: "0.8rem", margin: 0 }}>© 2026 talkaPH - Learn Filipino languages</p>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

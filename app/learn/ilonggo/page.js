@@ -1,4 +1,6 @@
 "use client";
+import SiteFooter from "../../../components/SiteFooter";
+import { GuidesStrip } from "../../../components/RelatedGuides";
 import { useState } from "react";
 import Link from "next/link";
 
@@ -6,14 +8,14 @@ const AUDIO = {
   "Kamusta ka?": "fix_076_kamusta_ka.mp3",
   "Kamusta kamo?": "fix_077_kamusta_kamo.mp3",
   "Maayong aga": "fix_078_maayong_aga.mp3",
-  "Maayong aga sa inyo": "fix_079_maayong_aga_kamo.mp3",
+  "Maayong aga sa inyo": "fix_079_maayong_aga_sa_inyo.mp3",
   "Maayong hapon": "new_il_gr_maayong_hapon.mp3",
   "Maayong hapon sa inyo": "new_il_gr_maayong_hapon_inyo.mp3",
   "Maayong gab-i": "new_il_gr_maayong_gabi.mp3",
   "Maayong gab-i sa inyo": "new_il_gr_maayong_gabi_inyo.mp3",
   "Salamat": "new_il_gr_salamat.mp3",
   "Salamat gid": "new_il_gr_salamat_gid.mp3",
-  "Oo": "fix_064_oo.mp3",
+  "Oo / Huo": "fix_064_oo.mp3",
   "Indi": "new_il_indi.mp3",
   "Palangga ko ikaw": "new_il_expr_006_palangga_ko_ikaw.mp3",
   "Isa": "new_il_num_001_isa.mp3",
@@ -96,7 +98,6 @@ const AUDIO = {
   "Balik lang": "new_il_custom_balik_lang.mp3",
   "Kitaay ta liwat": "new_il_custom_kitaay_ta_liwat.mp3",
   "Malakat nako": "new_il_custom_malakat_nako.mp3",
-  "Halong ka": "new_il_custom_halong_ka.mp3",
   "Taga diin ka?": "new_il_custom_taga_diin_ka.mp3",
   "Gahod": "new_il_custom_gahod.mp3",
   "Diin ka makadto?": "new_il_custom_diin_ka_makadto.mp3",
@@ -131,7 +132,7 @@ const LESSONS = {
       ["Maayong hapon","Maayong hapon sa inyo","Good afternoon"],
       ["Maayong gab-i","Maayong gab-i sa inyo","Good evening"],
       ["Salamat","Salamat gid","Thank you / Thank you very much"],
-      ["Oo","—","Yes"],
+      ["Oo / Huo","—","Yes. The clip says Oo."],
       ["Indi","—","No"],
       ["Palangga ko ikaw","—","I love you"],
     ]},
@@ -202,7 +203,7 @@ const LESSONS = {
       ["Balik lang","Come back again"],
       ["Kitaay ta liwat","See you again"],
       ["Malakat nako","I'm leaving now"],
-      ["Halong ka","Take care"],
+      ["Halong kamo","Take care, all of you. Say it when you're leaving a group, like heading home after a family visit."],
       ["Taga diin ka?","Where are you from? / Where do you live?"],
       ["Gahod","Noisy"],
       ["Diin ka makadto?","Where are you going?"],
@@ -420,16 +421,14 @@ export default function IlonggoPage() {
           </a>
         </div>
       </section>
-
-      <footer style={{ textAlign: "center", padding: "2rem 1rem", borderTop: "1px solid rgba(255,255,255,0.06)", marginTop: "1rem" }}>
-        <nav style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "1.5rem", marginBottom: "1rem" }}>
-          <a href="/" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>🏠 Home</a>
-          <a href="/learn" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>🌐 All Languages</a>
-          <a href="/about" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>About</a>
-          <a href="/privacy" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Privacy Policy</a>
-        </nav>
-        <p style={{ color: "#475569", fontSize: "0.8rem", margin: 0 }}>© 2026 talkaPH - Learn Filipino languages</p>
-      </footer>
+      <GuidesStrip
+        guides={[
+          { href: "/blog/ilonggo-phrases-iloilo-bacolod", title: "Ilonggo phrases for Iloilo and Bacolod" },
+          { href: "/blog/cebuano-phrases-for-cebu-trip", title: "Cebuano phrases for a Cebu trip" },
+          { href: "/blog/tagalog-phrases-for-tourists", title: "Tagalog phrases for tourists" },
+        ]}
+      />
+      <SiteFooter />
     </main>
   );
 }
