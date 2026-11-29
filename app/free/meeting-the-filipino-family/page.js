@@ -17,10 +17,10 @@ const PHRASES = [
   ["No (respectful)", "Hindi po", "Dili", "Indi", "In Tagalog, Hindi po is the gentle no. Use it with anyone older."],
   ["Nice to meet you", "Masaya po akong makilala kayo", "Nalipay ko nga nakaila nimo", "Nalipay ako nga nakilala ta ka", "Smile. A slight nod is enough."],
   ["Thank you very much", "Maraming salamat po", "Salamat kaayo", "Salamat gid", "For the food, the welcome, and the gifts."],
-  ["Yes (respectful)", "Opo", "Oo", "Oo", "Opo is the respectful Tagalog yes. Use it with Lola and Lolo."],
+  ["Yes (respectful)", "Opo", "Oo", "Oo / Huo", "Opo is the respectful Tagalog yes. Ilonggo is also Huo. The clip says Oo."],
   ["Lola, Lolo, Tita, Tito", "Lola, Lolo, Tita, Tito", "Lola, Lolo, Tita, Tito", "Lola, Lolo, Tita, Tito", "Call elders by title, not by first name alone."],
   ["I'm hungry", "Gutom na ako", "Gigutom na ko", "Ginagutom na ako", "Useful at the table. In Tagalog, add po for elders: Gutom na po ako."],
-  ["Take care", "Ingat po kayo", "Pag-amping", "Halong ka", "Said when anyone leaves."],
+  ["Take care", "Ingat po kayo", "Pag-amping", "Halong kamo", "Take care, all of you. Say it when you're leaving a group, like heading home after a family visit."],
   ["See you again", "Magkita po tayo ulit", "Magkita ta pag-usab", "Kitaay ta liwat", "Tagalog has no clip yet for Magkita po tayo ulit. Cebuano and Ilonggo do."],
 ];
 
@@ -53,7 +53,7 @@ export default function FreeSamplerPage() {
           {" "}has 55 phrases in each language. These ten are the card at the back of it.
         </p>
         <p style={{ color: "#94a3b8", lineHeight: 1.7 }}>
-          Cebuano and Ilonggo audio is a native speaker. Tagalog audio is an AI voice (ElevenLabs). Hear the same clips on the{" "}
+          The audio zip has 37 clips. Ilonggo &quot;Halong kamo&quot; and Tagalog &quot;Magkita po tayo ulit&quot; are text only. Cebuano and Ilonggo audio is a native speaker. Tagalog audio is an AI voice (ElevenLabs), and the Tagalog spelling on this page is Kumusta. Hear the same clips on the{" "}
           <Link href="/learn/tagalog" style={linkStyle}>Tagalog</Link>,{" "}
           <Link href="/learn/cebuano" style={linkStyle}>Cebuano</Link>, and{" "}
           <Link href="/learn/ilonggo" style={linkStyle}>Ilonggo</Link>

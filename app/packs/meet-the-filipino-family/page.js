@@ -70,7 +70,7 @@ export default function PackPage() {
           {INSIDE.map((item) => <li key={item} style={{ marginBottom: "0.45rem" }}>{item}</li>)}
         </ol>
         <p style={P}>
-          Audio included where available. Cebuano and Ilonggo recorded by a native speaker; Tagalog uses an AI voice. On the free site that is 27 Tagalog clips, 32 Cebuano clips, and 27 Ilonggo clips out of the 55. The rest of the pack is text until those lines are recorded. Nothing here is sold as a full native-audio course in all three languages.
+          Audio included where available. Cebuano and Ilonggo recorded by a native speaker; Tagalog uses an AI voice. The pack has 85 clips: 27 Tagalog, 32 Cebuano, and 26 Ilonggo, out of 55 phrases in each language. The rest is text until those lines are recorded. Nothing here is sold as a full native-audio course in all three languages.
         </p>
 
         <h2 style={{ color: "#fbbf24", fontSize: "1.3rem" }}>A few lines you can hear now</h2>
@@ -81,6 +81,7 @@ export default function PackPage() {
         <GuidePhrase tagalog="Kumusta po kayo?" pron="Tagalog" meaning="How are you? (polite)" audio="fix_001_kamusta_po_kayo.mp3" />
         <GuidePhrase tagalog="Masaya po akong makilala kayo" pron="Tagalog" meaning="Nice to meet you" audio="tl_040_masaya_po_akong_makilala_kayo.mp3" />
         <GuidePhrase tagalog="Opo" pron="Tagalog" meaning="Yes (respectful)" audio="fix_003_opo.mp3" />
+        <GuidePhrase tagalog="Oo / Huo" pron="Ilonggo" meaning="Yes. The clip says Oo." audio="fix_064_oo.mp3" />
         <GuidePhrase tagalog="Lola" pron="Tagalog" meaning="Grandmother" audio="new_tl_fam_lola.mp3" />
         <GuidePhrase tagalog="Maayong buntag" pron="Cebuano" meaning="Good morning" audio="fix_061_maayong_buntag.mp3" />
         <GuidePhrase tagalog="Salamat kaayo" pron="Cebuano" meaning="Thank you very much" audio="cb_m036_salamat_kaayo.mp3" />
@@ -88,7 +89,7 @@ export default function PackPage() {
         <GuidePhrase tagalog="Maayong aga sa inyo" pron="Ilonggo" meaning="Good morning (to a group)" audio="fix_079_maayong_aga_kamo.mp3" />
         <GuidePhrase tagalog="Salamat gid" pron="Ilonggo" meaning="Thank you very much" audio="new_il_gr_salamat_gid.mp3" />
         <GuidePhrase tagalog="Namit ni" pron="Ilonggo" meaning="This is delicious" audio="new_il_custom_namit_ni.mp3" />
-        <GuidePhrase tagalog="Halong ka" pron="Ilonggo" meaning="Take care" audio="new_il_custom_halong_ka.mp3" />
+        <GuidePhrase tagalog="Halong kamo" pron="Ilonggo" meaning="Take care, all of you. Say it when you're leaving a group, like heading home after a family visit." />
         <p style={P}>
           Practise the rest of the free set on{" "}
           <Link href="/learn/tagalog" style={linkStyle}>Tagalog</Link>,{" "}

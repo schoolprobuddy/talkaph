@@ -115,7 +115,7 @@ export default function Page() {
         <Phrase tagalog="Maraming salamat po" pron="mah-RAH-ming sah-LAH-mat poh" meaning="Thank you very much (polite)" />
         <Phrase tagalog="Pasensya na po" pron="pah-SEN-shah nah poh" meaning="I'm sorry (polite)" />
         <p style={P}>
-          {"You'll also see \"kamusta\" in texts and on social media. It's the same word, but \"kumusta\" is the standard spelling."}
+          {"You'll also see \"Kamusta\" in texts and on social media. It's the same word. talkaPH spells the Tagalog word \"Kumusta\". The recording still uses the older pronunciation."}
         </p>
         <SectionHeading icon="📱">{"On the video call"}</SectionHeading>
         <p style={P}>

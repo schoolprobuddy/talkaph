@@ -212,7 +212,7 @@ form_page /packs/meet-the-filipino-family
 form_page /free/meeting-the-filipino-family
 
 pack=$(curl -s "$BASE/packs/meet-the-filipino-family")
-if [[ "$pack" == *"Join the waitlist"* && "$pack" != *"gumroad.com"* && "$pack" == *"US\$14.99"* && "$pack" == *"WAITLIST"* ]]; then
+if [[ "$pack" == *"Join the waitlist"* && "$pack" != *"gumroad.com"* && "$pack" == *"US\$14.99"* && "$pack" == *"WAITLIST"* && "$pack" == *"85 clips"* && "$pack" == *"Halong kamo"* && "$pack" == *"Oo / Huo"* && "$pack" != *"new_il_custom_halong_ka.mp3"* ]]; then
   echo "PASS pack page uses the waitlist while Gumroad is unset"
   pass=$((pass+1))
 else
@@ -220,7 +220,7 @@ else
   fail=$((fail+1))
 fi
 sampler=$(curl -s "$BASE/free/meeting-the-filipino-family")
-if [[ "$sampler" == *"Send me the 10 phrases"* && "$sampler" == *"Hindi po"* && "$sampler" == *"Gutom na ako"* && "$sampler" != *"Mano po"* && "$sampler" != *"Masarap po ito"* && "$sampler" != *"gumroad.com"* && "$sampler" != *"DRAFT"* ]]; then
+if [[ "$sampler" == *"Send me the 10 phrases"* && "$sampler" == *"Hindi po"* && "$sampler" == *"Gutom na ako"* && "$sampler" == *"Oo / Huo"* && "$sampler" == *"Halong kamo"* && "$sampler" == *"37 clips"* && "$sampler" != *"Mano po"* && "$sampler" != *"Masarap po ito"* && "$sampler" != *"gumroad.com"* && "$sampler" != *"DRAFT"* && "$sampler" != *"new_il_custom_halong_ka.mp3"* ]]; then
   echo "PASS sampler uses email capture and does not say DRAFT"
   pass=$((pass+1))
 else

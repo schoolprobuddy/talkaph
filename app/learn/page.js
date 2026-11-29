@@ -113,7 +113,7 @@ const ALL_PHRASES = [
   { tl: "Maayong gab-i", en: "Good evening", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_gr_maayong_gabi.mp3" },
   { tl: "Salamat", en: "Thank you", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_gr_salamat.mp3" },
   { tl: "Salamat gid", en: "Thank you very much", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_gr_salamat_gid.mp3" },
-  { tl: "Oo", en: "Yes", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "fix_064_oo.mp3" },
+  { tl: "Oo / Huo", en: "Yes. The clip says Oo.", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "fix_064_oo.mp3" },
   { tl: "Indi", en: "No", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_indi.mp3" },
   { tl: "Palangga ko ikaw", en: "I love you", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_expr_006_palangga_ko_ikaw.mp3" },
   // ILONGGO - Numbers
@@ -144,7 +144,7 @@ const ALL_PHRASES = [
   { tl: "Balik lang", en: "Come back again", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_custom_balik_lang.mp3" },
   { tl: "Kitaay ta liwat", en: "See you again", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_custom_kitaay_ta_liwat.mp3" },
   { tl: "Malakat nako", en: "I'm leaving now", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_custom_malakat_nako.mp3" },
-  { tl: "Halong ka", en: "Take care", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_custom_halong_ka.mp3" },
+  { tl: "Halong kamo", en: "Take care, all of you. Say it when you're leaving a group, like heading home after a family visit.", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo" },
   { tl: "Taga diin ka?", en: "Where are you from? / Where do you live?", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_custom_taga_diin_ka.mp3" },
   { tl: "Gahod", en: "Noisy", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_custom_gahod.mp3" },
   { tl: "Diin ka makadto?", en: "Where are you going?", lang: "Ilonggo", langColor: "#f59e0b", href: "/learn/ilonggo", audio: "new_il_custom_diin_ka_makadto.mp3" },
@@ -271,17 +271,22 @@ export default function LearnPage() {
                       borderBottom: "1px solid rgba(255,255,255,0.05)",
                       display: "flex", alignItems: "center", gap: "0.75rem",
                     }}>
-                      <button
-                        onClick={() => playAudio(p.audio)}
-                        style={{
-                          background: `${p.langColor}20`,
-                          border: `1px solid ${p.langColor}40`,
-                          borderRadius: "50%", width: "32px", height: "32px",
-                          cursor: "pointer", color: p.langColor,
-                          fontSize: "13px", display: "inline-flex",
-                          alignItems: "center", justifyContent: "center", flexShrink: 0
-                        }}
-                      >🔊</button>
+                      {p.audio ? (
+                        <button
+                          onClick={() => playAudio(p.audio)}
+                          aria-label="Play audio"
+                          style={{
+                            background: `${p.langColor}20`,
+                            border: `1px solid ${p.langColor}40`,
+                            borderRadius: "50%", width: "32px", height: "32px",
+                            cursor: "pointer", color: p.langColor,
+                            fontSize: "13px", display: "inline-flex",
+                            alignItems: "center", justifyContent: "center", flexShrink: 0
+                          }}
+                        >🔊</button>
+                      ) : (
+                        <span style={{ width: "32px", flexShrink: 0 }} />
+                      )}
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ fontWeight: "700", color: "#e2e8f0", fontSize: "0.95rem" }}>{p.tl}</div>
                         <div style={{ color: "#94a3b8", fontSize: "0.82rem" }}>{p.en}</div>

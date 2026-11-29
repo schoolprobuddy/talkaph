@@ -115,7 +115,8 @@ export default function Page() {
         <Phrase tagalog="Kamusta ka?" pron="kah-MOOS-tah kah" meaning="How are you? (to one person)" />
         <Phrase tagalog="Kamusta kamo?" pron="kah-MOOS-tah kah-MOH" meaning="How are you? (to a group)" />
         <Phrase tagalog="Salamat / Salamat gid" pron="sah-LAH-mat / sah-LAH-mat GEED" meaning="Thank you / Thank you so much" />
-        <Phrase tagalog="Oo / Indi" pron="OH-oh / in-DEE" meaning="Yes / No" />
+        <Phrase tagalog="Oo / Huo" pron="OH-oh / HOO-oh" meaning="Yes. The clip says Oo." />
+        <Phrase tagalog="Indi" pron="in-DEE" meaning="No" />
         <Phrase tagalog="Palihog" pron="pah-LEE-hog" meaning="Please" />
         <p style={P}>
           {"Notice the \"good morning\" here is "}
@@ -213,14 +214,14 @@ export default function Page() {
         <Phrase tagalog="Hulat anay" pron="HOO-lat ah-NAI" meaning="Wait a moment" />
         <Phrase tagalog="Buligi ko palihog" pron="boo-LEE-gee koh pah-LEE-hog" meaning="Please help me" />
         <Phrase tagalog="Ka init subong" pron="kah EE-nit SOO-bong" meaning="It's hot today" />
-        <Phrase tagalog="Halong ka" pron="HAH-long kah" meaning="Take care" />
+        <Phrase tagalog="Halong kamo" pron="HAH-long KAH-moh" meaning="Take care, all of you. Say it when you're leaving a group, like heading home after a family visit." />
         <Phrase tagalog="Kitaay ta liwat" pron="kee-TAH-ai tah LEE-wat" meaning="See you again" />
         <Phrase tagalog="Palangga ko ikaw" pron="pah-LANG-gah koh ee-KAW" meaning="I love you" />
         <p style={P}>
-          <em>{"Halong ka"}</em>
-          {" is the warm Ilonggo send-off, the equivalent of the Tagalog "}
+          <em>{"Halong kamo"}</em>
+          {" means \"Take care, all of you. Say it when you're leaving a group, like heading home after a family visit.\" It is the warm Ilonggo send-off, the equivalent of the Tagalog "}
           <em>{"ingat"}</em>
-          {". You'll hear it from hotel staff, tricycle drivers and new friends alike. And "}
+          {". There is no clip for this line yet. And "}
           <em>{"palangga"}</em>
           {"? It's one of the most beautiful words in the language, used for anyone dear to you, from a partner to a grandchild."}
         </p>
@@ -239,7 +240,7 @@ export default function Page() {
           {", then finish with a warm "}
           <em>{"\"Salamat gid.\""}</em>
           {" Expect a "}
-          <em>{"\"Halong ka!\""}</em>
+          <em>{"\"Halong kamo.\""}</em>
           {" as you leave. Say it right back. Six or seven phrases, one meal, and a much better memory of Bacolod."}
         </p>
         <SectionHeading icon="💡">{"One last tip"}</SectionHeading>
