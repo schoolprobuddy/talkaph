@@ -317,6 +317,35 @@ check_redir /free/meeting-the-filipino-family/ 308 /free/meeting-the-filipino-fa
 check_redir /record-cebuano/ 308 /record-cebuano
 
 # Cache headers from public/_headers.
+check /fix_079_maayong_aga_sa_inyo.mp3 200 audio/mpeg
+# The Ilonggo learn page is a client component, so the filename lives in its script.
+clip_name="fix_079_maayong_aga_sa_inyo.mp3"
+clip_ok=0
+ilo=$(curl -s "$BASE/learn/ilonggo")
+if [[ "$ilo" == *"$clip_name"* ]]; then
+  clip_ok=1
+else
+  while IFS= read -r src; do
+    case "$src" in
+      /*)
+        js=$(curl -s "$BASE$src")
+        if [[ "$js" == *"$clip_name"* ]]; then
+          clip_ok=1
+          break
+        fi
+        ;;
+    esac
+  done < <(printf '%s' "$ilo" | grep -oE 'src="[^"]+\.js"' | sed -E 's/^src="//; s/"$//')
+fi
+pack_audio=$(curl -s "$BASE/packs/meet-the-filipino-family")
+if [ "$clip_ok" = "1" ] && [[ "$pack_audio" == *"$clip_name"* ]]; then
+  echo "PASS Maayong aga sa inyo uses the confirmed clip name"
+  pass=$((pass+1))
+else
+  echo "FAIL Maayong aga sa inyo clip name"
+  fail=$((fail+1))
+fi
+
 check_header /tl_001_kamusta_ka.mp3 Cache-Control "max-age=604800"
 check_header /tl_001_kamusta_ka.mp3 Content-Type "audio/mpeg"
 check_header /ads.txt X-Content-Type-Options "nosniff"

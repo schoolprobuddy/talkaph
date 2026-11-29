@@ -86,7 +86,7 @@ export default function PackPage() {
         <GuidePhrase tagalog="Maayong buntag" pron="Cebuano" meaning="Good morning" audio="fix_061_maayong_buntag.mp3" />
         <GuidePhrase tagalog="Salamat kaayo" pron="Cebuano" meaning="Thank you very much" audio="cb_m036_salamat_kaayo.mp3" />
         <GuidePhrase tagalog="Lami ni" pron="Cebuano" meaning="This is delicious" audio="new_cb_custom_lami_ni.mp3" />
-        <GuidePhrase tagalog="Maayong aga sa inyo" pron="Ilonggo" meaning="Good morning (to a group)" audio="fix_079_maayong_aga_kamo.mp3" />
+        <GuidePhrase tagalog="Maayong aga sa inyo" pron="Ilonggo" meaning="Good morning (to a group)" audio="fix_079_maayong_aga_sa_inyo.mp3" />
         <GuidePhrase tagalog="Salamat gid" pron="Ilonggo" meaning="Thank you very much" audio="new_il_gr_salamat_gid.mp3" />
         <GuidePhrase tagalog="Namit ni" pron="Ilonggo" meaning="This is delicious" audio="new_il_custom_namit_ni.mp3" />
         <GuidePhrase tagalog="Halong kamo" pron="Ilonggo" meaning="Take care, all of you. Say it when you're leaving a group, like heading home after a family visit." />
