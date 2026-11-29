@@ -212,7 +212,7 @@ form_page /packs/meet-the-filipino-family
 form_page /free/meeting-the-filipino-family
 
 pack=$(curl -s "$BASE/packs/meet-the-filipino-family")
-if [[ "$pack" == *"Join the waitlist"* && "$pack" != *"gumroad.com"* && "$pack" == *"US\$14.99"* ]]; then
+if [[ "$pack" == *"Join the waitlist"* && "$pack" != *"gumroad.com"* && "$pack" == *"US\$14.99"* && "$pack" == *"WAITLIST"* ]]; then
   echo "PASS pack page uses the waitlist while Gumroad is unset"
   pass=$((pass+1))
 else

@@ -8,7 +8,7 @@ import { PACK1_GUMROAD_LABEL, PACK1_GUMROAD_URL, gumroadCta } from "../../../lib
 export const metadata = pageMetadata({
   title: "Meet the Filipino Family — Phrase Pack",
   description:
-    "55 phrases in Tagalog, Cebuano, and Ilonggo for a first visit to your partner's family. Audio where talkaPH already has a clip. US$14.99, launch price US$11.99.",
+    "55 phrases in Tagalog, Cebuano, and Ilonggo for a first visit to your partner's family. Audio where talkaPH already has a clip. US$14.99, launch week US$11.99 with code WAITLIST.",
   path: "/packs/meet-the-filipino-family",
 });
 
@@ -62,7 +62,7 @@ export default function PackPage() {
           US$14.99
         </p>
         <p style={{ color: "#cbd5e1", marginTop: 0 }}>
-          Launch week is US$11.99 for people on the waitlist. There is no checkout on this page.
+          Launch week is US$11.99 with code <strong style={{ color: "#fff" }}>WAITLIST</strong>. There is no checkout on this page.
         </p>
 
         <h2 style={{ color: "#fbbf24", fontSize: "1.3rem" }}>What&apos;s inside</h2>
@@ -138,7 +138,7 @@ export default function PackPage() {
             <>
               <h2 style={{ color: "#fff", fontSize: "1.2rem", marginTop: 0 }}>Join the waitlist</h2>
               <p style={{ color: "#94a3b8" }}>
-                The Gumroad link is not up yet. Leave your email and you will get the launch note, including the US$11.99 week, before the price goes to US$14.99.
+                The Gumroad link is not up yet. Leave your email and you will get the launch note. Launch week is US$11.99 with code WAITLIST, then the price is US$14.99.
               </p>
               <EmailForm kind="waitlist" buttonLabel="Join the waitlist" />
             </>
