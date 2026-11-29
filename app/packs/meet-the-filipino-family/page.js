@@ -3,7 +3,7 @@ import { EmailForm } from "../../../components/EmailForm";
 import { GuidePhrase } from "../../../components/GuidePhrase";
 import SiteFooter from "../../../components/SiteFooter";
 import { pageMetadata } from "../../../lib/seo";
-import { PACK1_GUMROAD_LABEL, PACK1_GUMROAD_URL, gumroadCta } from "../../../lib/products.mjs";
+import { PACK1_GUMROAD_LABEL, PACK1_GUMROAD_URL, SAMPLER_GUMROAD_URL, gumroadCta } from "../../../lib/products.mjs";
 
 export const metadata = pageMetadata({
   title: "Meet the Filipino Family — Phrase Pack",
@@ -50,7 +50,7 @@ export default function PackPage() {
         <p style={{ color: "#64748b", marginTop: 0 }}>
           <Link href="/blog/tagalog-phrases-for-ofw-families" style={{ color: "#94a3b8" }}>Family phrases</Link>
           {" · "}
-          <Link href="/free/meeting-the-filipino-family" style={{ color: "#94a3b8" }}>Free 10-phrase sampler</Link>
+          <a href={SAMPLER_GUMROAD_URL} style={{ color: "#94a3b8" }}>Free 10-phrase sampler</a>
         </p>
         <h1 style={{ fontSize: "clamp(1.9rem, 4vw, 2.7rem)", fontWeight: "900", lineHeight: 1.15, marginBottom: "0.75rem" }}>
           Meet the Filipino Family
@@ -146,7 +146,7 @@ export default function PackPage() {
           )}
           <p style={{ color: "#94a3b8", marginBottom: 0, marginTop: "1rem" }}>
             Want a shorter start? The{" "}
-            <Link href="/free/meeting-the-filipino-family" style={linkStyle}>free 10-phrase sampler</Link>
+            <a href={SAMPLER_GUMROAD_URL} style={linkStyle}>free 10-phrase sampler</a>
             {" "}is the quick-reference card from this pack.
           </p>
         </section>

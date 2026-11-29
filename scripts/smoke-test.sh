@@ -209,19 +209,19 @@ form_page() { # path needle
 form_page /contribute
 form_page /contact
 form_page /packs/meet-the-filipino-family
-form_page /free/meeting-the-filipino-family
 
+SAMPLER_HREF="https://talkaphshop.gumroad.com/l/10-phrases-filipino-family"
 pack=$(curl -s "$BASE/packs/meet-the-filipino-family")
-if [[ "$pack" == *"Join the waitlist"* && "$pack" != *"gumroad.com"* && "$pack" == *"US\$14.99"* && "$pack" == *"WAITLIST"* && "$pack" == *"85 clips"* && "$pack" == *"Halong kamo"* && "$pack" == *"Oo / Huo"* && "$pack" != *"new_il_custom_halong_ka.mp3"* ]]; then
-  echo "PASS pack page uses the waitlist while Gumroad is unset"
+if [[ "$pack" == *"Join the waitlist"* && "$pack" != *"Buy on Gumroad"* && "$pack" == *"$SAMPLER_HREF"* && "$pack" == *"US\$14.99"* && "$pack" == *"WAITLIST"* && "$pack" == *"85 clips"* && "$pack" == *"Halong kamo"* && "$pack" == *"Oo / Huo"* && "$pack" != *"new_il_custom_halong_ka.mp3"* ]]; then
+  echo "PASS pack page keeps the waitlist and links the sampler to Gumroad"
   pass=$((pass+1))
 else
   echo "FAIL pack page CTA"
   fail=$((fail+1))
 fi
 sampler=$(curl -s "$BASE/free/meeting-the-filipino-family")
-if [[ "$sampler" == *"Send me the 10 phrases"* && "$sampler" == *"Hindi po"* && "$sampler" == *"Gutom na ako"* && "$sampler" == *"Oo / Huo"* && "$sampler" == *"Halong kamo"* && "$sampler" == *"37 clips"* && "$sampler" != *"Mano po"* && "$sampler" != *"Masarap po ito"* && "$sampler" != *"gumroad.com"* && "$sampler" != *"DRAFT"* && "$sampler" != *"new_il_custom_halong_ka.mp3"* ]]; then
-  echo "PASS sampler uses email capture and does not say DRAFT"
+if [[ "$sampler" == *"Get it free on Gumroad"* && "$sampler" == *"href=\"$SAMPLER_HREF\""* && "$sampler" != *"data-form-endpoint"* && "$sampler" == *"Hindi po"* && "$sampler" == *"Gutom na ako"* && "$sampler" == *"Oo / Huo"* && "$sampler" == *"Halong kamo"* && "$sampler" == *"37 clips"* && "$sampler" != *"Mano po"* && "$sampler" != *"Masarap po ito"* && "$sampler" != *"DRAFT"* && "$sampler" != *"new_il_custom_halong_ka.mp3"* && "$sampler" == *"href=\"/contact\""* ]]; then
+  echo "PASS sampler button links to Gumroad"
   pass=$((pass+1))
 else
   echo "FAIL sampler page"

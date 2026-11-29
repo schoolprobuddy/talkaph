@@ -50,7 +50,7 @@ Until that binding exists, `POST /api/forms` returns 503 and the pages show the 
 
 ## Gumroad
 
-`lib/products.mjs` exports `PACK1_GUMROAD_URL` and `SAMPLER_GUMROAD_URL`. Both are empty. While they are empty, Meet the Filipino Family shows **Join the waitlist**, and the 10-phrase page shows the email form, then the PDF and audio. When a URL is set, the pack button reads `Buy on Gumroad — US$14.99 (launch week US$11.99 with code WAITLIST)` and the sampler links to Gumroad instead of the form. The launch code is WAITLIST.
+`PACK1_GUMROAD_URL` is empty, so Meet the Filipino Family shows **Join the waitlist**. When it is set, the button reads `Buy on Gumroad — US$14.99 (launch week US$11.99 with code WAITLIST)`. `SAMPLER_GUMROAD_URL` is the free pay-what-you-want sampler on `talkaphshop.gumroad.com`. The on-site email form needs the D1 binding, so the sampler page does not use it.
 
 ## IndexNow
 

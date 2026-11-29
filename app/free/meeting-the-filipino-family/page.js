@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { EmailForm } from "../../../components/EmailForm";
 import SiteFooter from "../../../components/SiteFooter";
 import { pageMetadata } from "../../../lib/seo";
-import { SAMPLER_GUMROAD_URL, gumroadCta } from "../../../lib/products.mjs";
+import { SAMPLER_GUMROAD_LABEL, SAMPLER_GUMROAD_URL, gumroadCta } from "../../../lib/products.mjs";
 
 export const metadata = pageMetadata({
   title: "10 Phrases for Meeting the Filipino Family",
@@ -98,34 +97,21 @@ export default function FreeSamplerPage() {
           padding: "1.5rem",
           marginTop: "1rem",
         }}>
-          {sampler.mode === "gumroad" ? (
-            <>
-              <h2 style={{ marginTop: 0, fontSize: "1.2rem" }}>Get the sampler</h2>
-              <p style={{ color: "#94a3b8" }}>
-                The PDF and audio are on Gumroad as a free download.
-              </p>
-              <a href={sampler.href} target="_blank" rel="noopener noreferrer" style={{
-                display: "inline-block",
-                background: "#fbbf24",
-                color: "#0f172a",
-                textDecoration: "none",
-                fontWeight: "800",
-                borderRadius: "999px",
-                padding: "0.8rem 1.2rem",
-              }}>
-                Get the free sampler on Gumroad
-              </a>
-            </>
-          ) : (
-            <>
-              <h2 style={{ marginTop: 0, fontSize: "1.2rem" }}>Email me the PDF and audio</h2>
-              <p style={{ color: "#94a3b8" }}>
-                Leave an email and the download links appear on this page. We use the address for this file and for the occasional note about the paid pack. Details are on the{" "}
-                <Link href="/privacy" style={linkStyle}>privacy page</Link>.
-              </p>
-              <EmailForm kind="download" buttonLabel="Send me the 10 phrases" />
-            </>
-          )}
+          <h2 style={{ marginTop: 0, fontSize: "1.2rem" }}>Get the PDF and audio</h2>
+          <p style={{ color: "#94a3b8" }}>
+            Free, pay what you want. The phrases above stay on this page.
+          </p>
+          <a href={sampler.href} target="_blank" rel="noopener noreferrer" style={{
+            display: "inline-block",
+            background: "#fbbf24",
+            color: "#0f172a",
+            textDecoration: "none",
+            fontWeight: "800",
+            borderRadius: "999px",
+            padding: "0.8rem 1.2rem",
+          }}>
+            {SAMPLER_GUMROAD_LABEL}
+          </a>
         </section>
       </article>
       <SiteFooter />
