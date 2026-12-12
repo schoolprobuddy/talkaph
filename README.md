@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# talkaPH
 
-## Getting Started
+Free Tagalog, Cebuano, and Ilonggo phrases with audio. The live site is a Cloudflare Workers static-asset deploy. This branch adds the www redirect and the form API in a Worker script.
 
-First, run the development server:
+## Preview locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm test
+npm run check:export
+npm run build
+npx wrangler dev --port 8787
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://127.0.0.1:8787. `wrangler dev` is a local preview. Do not run `npm run deploy` until the D1 database id below is a real one and the owner has reviewed the draft pull request.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+`bash scripts/smoke-test.sh http://127.0.0.1:8787` checks the built site, including redirects from `public/_redirects`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Forms and D1
 
-## Learn More
+`/contribute`, `/contact`, the pack waitlist, and the free-sampler email form all `POST` JSON to `/api/forms`. The Worker (`worker/index.mjs`) checks a honeypot field (`hp_field`), validates the body, rate-limits by a hash of the IP and by email, and writes a row to D1 binding `TALKAPH_DB`.
 
-To learn more about Next.js, take a look at the following resources:
+The binding in `wrangler.jsonc` is a placeholder:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```jsonc
+"d1_databases": [
+  {
+    "binding": "TALKAPH_DB",
+    "database_name": "talkaph-forms",
+    "database_id": "00000000-0000-0000-0000-000000000000"
+  }
+]
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Before the first deploy of this Worker:
 
-## Deploy on Vercel
+```bash
+npx wrangler d1 create talkaph-forms
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Paste the printed `database_id` over the zeros in `wrangler.jsonc`, then:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npx wrangler d1 execute talkaph-forms --remote --file=schema/forms.sql
+```
+
+Until that binding exists, `POST /api/forms` returns 503 and the pages show the error. The Worker also runs `CREATE TABLE IF NOT EXISTS`, so a local `wrangler dev` creates the table in the local D1 state on the first submission.
+
+`run_worker_first` is true so `www.talkaph.com` can 301 to `https://talkaph.com` (path and query kept) before static assets are served. That counts every request as a Worker invocation. The free plan includes 100,000 requests a day.
+
+## Gumroad
+
+`PACK1_GUMROAD_URL` is empty, so Meet the Filipino Family shows **Join the waitlist**. When it is set, the button reads `Buy on Gumroad — US$14.99 (launch week US$11.99 with code WAITLIST)`. `SAMPLER_GUMROAD_URL` is the free pay-what-you-want sampler on `talkaphshop.gumroad.com`. The on-site email form needs the D1 binding, so the sampler page does not use it.
+
+## IndexNow
+
+The key file is `public/<key>.txt` at the site root. Do not ping IndexNow until this branch is deployed and that file is live at `https://talkaph.com/<key>.txt`.
+
+```bash
+npm run indexnow                 # prints the URL list, sends nothing
+npm run indexnow -- --submit     # checks the live key file, then POST https://api.indexnow.org/indexnow
+```
+
+## llms.txt
+
+`https://talkaph.com/llms.txt` describes the languages, guides, and the two family downloads.

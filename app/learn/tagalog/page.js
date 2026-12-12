@@ -1,4 +1,6 @@
 "use client";
+import SiteFooter from "../../../components/SiteFooter";
+import { GuidesStrip } from "../../../components/RelatedGuides";
 import { useState } from "react";
 import Link from "next/link";
 
@@ -492,16 +494,15 @@ export default function TagalogPage() {
           </a>
         </div>
       </section>
-
-      <footer style={{ textAlign: "center", padding: "2rem 1rem", borderTop: "1px solid rgba(255,255,255,0.06)", marginTop: "1rem" }}>
-        <nav style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "1.5rem", marginBottom: "1rem" }}>
-          <a href="/" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>🏠 Home</a>
-          <a href="/learn" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>🌐 All Languages</a>
-          <a href="/about" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>About</a>
-          <a href="/privacy" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Privacy Policy</a>
-        </nav>
-        <p style={{ color: "#475569", fontSize: "0.8rem", margin: 0 }}>© 2026 talkaPH - Learn Filipino languages</p>
-      </footer>
+      <GuidesStrip
+        guides={[
+          { href: "/blog/tagalog-christmas-phrases", title: "Tagalog Christmas phrases: Maligayang Pasko and Noche Buena" },
+          { href: "/blog/tagalog-new-year-phrases", title: "Tagalog New Year phrases: Manigong Bagong Taon" },
+          { href: "/blog/tagalog-phrases-for-ofw-families", title: "Tagalog phrases for OFW families" },
+          { href: "/blog/tagalog-phrases-for-tourists", title: "Tagalog phrases for tourists" },
+        ]}
+      />
+      <SiteFooter />
     </main>
   );
 }

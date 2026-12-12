@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SiteFooter from "../../components/SiteFooter";
 import { pageMetadata } from "../../lib/seo";
 
 export const metadata = pageMetadata({
@@ -9,6 +10,28 @@ export const metadata = pageMetadata({
 });
 
 const POSTS = [
+  {
+    slug: "tagalog-christmas-phrases",
+    category: "Family",
+    color: "#fbbf24",
+    icon: "🎄",
+    title: "Tagalog Christmas Phrases: Maligayang Pasko, Noche Buena and Simbang Gabi",
+    excerpt:
+      "Merry Christmas in Tagalog, plus the dawn Masses, the Christmas Eve table, and what carolers say at the door.",
+    date: "November 2026",
+    readTime: "8 min read",
+  },
+  {
+    slug: "tagalog-new-year-phrases",
+    category: "Family",
+    color: "#38bdf8",
+    icon: "🎆",
+    title: "Tagalog New Year Phrases: Manigong Bagong Taon and Media Noche",
+    excerpt:
+      "Happy New Year in Tagalog, the midnight meal, and the countdown numbers you can already hear.",
+    date: "November 2026",
+    readTime: "7 min read",
+  },
   {
     slug: "cebuano-phrases-for-cebu-trip",
     category: "Travel",
@@ -133,16 +156,7 @@ export default function BlogIndexPage() {
         </div>
       </section>
 
-      <footer style={{ textAlign: "center", padding: "2rem 1rem", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-        <nav style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "1.5rem", marginBottom: "1rem" }}>
-          <Link href="/" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>🏠 Home</Link>
-          <Link href="/learn" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Learn</Link>
-          <Link href="/about" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>About</Link>
-          <Link href="/privacy" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Privacy Policy</Link>
-          <a href="https://www.facebook.com/profile.php?id=61591506690001" target="_blank" rel="noopener noreferrer" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Facebook</a>
-        </nav>
-        <p style={{ color: "#475569", fontSize: "0.8rem", margin: 0 }}>© 2026 talkaPH - Learn Filipino languages</p>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }
