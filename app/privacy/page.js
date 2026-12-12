@@ -16,7 +16,7 @@ const sections = [
   },
   {
     title: "2. What you can send us",
-    body: "The contact form asks for your email and a message, and optionally your name. The contribute form asks for a language, a phrase or a note, and optionally your name. The waitlist for Meet the Filipino Family, and the free 10-phrase download, ask for an email and optionally a name. We store that text so we can reply, review a suggested phrase, tell the waitlist when the pack is on sale, or know who asked for the download. We do not ask for a password.",
+    body: "The contact form asks for your email and a message, and optionally your name. The contribute form asks for a language, a phrase or a note, and optionally your name. The updates form on the Meet the Filipino Family page, stored as a waitlist signup, asks for an email and optionally a name. We store that text so we can reply, review a suggested phrase, or tell you when a new pack is ready. Pack 1 itself is sold on Gumroad. We do not ask for a password.",
   },
   {
     title: "3. Where form submissions are stored",
@@ -36,7 +36,7 @@ const sections = [
   },
   {
     title: "7. Email we send",
-    body: "If you join the waitlist or request the free download, we use that email to send the file or the launch note you asked for. If you write through the contact form, we use it to reply. You can ask us to stop by emailing hello@talkaph.com.",
+    body: "If you join the updates list, we use that email to tell you when a new pack is ready. If you write through the contact form, we use it to reply. You can ask us to stop by emailing hello@talkaph.com.",
   },
   {
     title: "8. Children",

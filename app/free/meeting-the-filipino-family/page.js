@@ -1,7 +1,7 @@
 import Link from "next/link";
 import SiteFooter from "../../../components/SiteFooter";
 import { pageMetadata } from "../../../lib/seo";
-import { SAMPLER_GUMROAD_LABEL, SAMPLER_GUMROAD_URL, gumroadCta } from "../../../lib/products.mjs";
+import { PACK1_GUMROAD_URL, SAMPLER_GUMROAD_LABEL, SAMPLER_GUMROAD_URL, gumroadCta } from "../../../lib/products.mjs";
 
 export const metadata = pageMetadata({
   title: "10 Phrases for Meeting the Filipino Family",
@@ -49,7 +49,9 @@ export default function FreeSamplerPage() {
         <p style={{ color: "#cbd5e1", lineHeight: 1.7 }}>
           In Tagalog, Cebuano (Bisaya), and Ilonggo (Hiligaynon). Learn the column for your partner&apos;s family&apos;s region. The longer{" "}
           <Link href="/packs/meet-the-filipino-family" style={linkStyle}>Meet the Filipino Family pack</Link>
-          {" "}has 55 phrases in each language. These ten are the card at the back of it.
+          {" "}has 55 phrases in each language.{" "}
+          <a href={PACK1_GUMROAD_URL} target="_blank" rel="noopener noreferrer" style={linkStyle}>Get Pack 1</a>
+          {" "}on Gumroad (US$14.99). These ten are the card at the back of it.
         </p>
         <p style={{ color: "#94a3b8", lineHeight: 1.7 }}>
           The audio zip has 37 clips. Ilonggo &quot;Halong kamo&quot; and Tagalog &quot;Magkita po tayo ulit&quot; are text only. Cebuano and Ilonggo audio is a native speaker. Tagalog audio is an AI voice (ElevenLabs), and the Tagalog spelling on this page is Kumusta. Hear the same clips on the{" "}
