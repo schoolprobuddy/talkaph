@@ -4,12 +4,9 @@
 // invocation (free plan: 100,000 requests a day). That is the tradeoff for
 // doing the host redirect here instead of in a dashboard rule.
 //
-// BEFORE THE FIRST DEPLOY of this Worker, replace database_id:
-//   npx wrangler d1 create talkaph-forms
-//   paste the database_id below
+// The D1 database talkaph-forms already exists. database_id below is that
+// database. Apply schema/forms.sql with:
 //   npx wrangler d1 execute talkaph-forms --remote --file=schema/forms.sql
-// The all-zero id is a placeholder. A deploy that still has it should fail
-// at Cloudflare rather than writing form rows nowhere.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "talkaph",
@@ -26,7 +23,7 @@
     {
       "binding": "TALKAPH_DB",
       "database_name": "talkaph-forms",
-      "database_id": "00000000-0000-0000-0000-000000000000"
+      "database_id": "a870d7f4-dc22-4fba-9c2d-5b0f02cb4f2f"
     }
   ],
   "workers_dev": true,
