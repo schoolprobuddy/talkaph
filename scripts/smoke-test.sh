@@ -287,7 +287,7 @@ for bit in \
   "apple-touch-icon" \
   "theme-color" \
   "noindex" \
-  "0.2.0-beta" \
+  "0.3.0-beta" \
   "Send feedback" \
   "hello@talkaph.com" \
   "Download Tagalog for offline" \
@@ -347,7 +347,7 @@ else
 fi
 
 sw=$(curl -s "$BASE/sw.js")
-if [[ "$sw" == *'addEventListener("fetch"'* && "$sw" == *"caches"* && "$sw" == *".mp3"* && "$sw" == *"talkaph-app-shell-v2"* && "$sw" == *"talkaph-audio-v2"* ]]; then
+if [[ "$sw" == *'addEventListener("fetch"'* && "$sw" == *"caches"* && "$sw" == *".mp3"* && "$sw" == *"talkaph-app-shell-v3"* && "$sw" == *"talkaph-audio-v3"* ]]; then
   echo "PASS /sw.js fetch handler caches audio with versioned caches"
   pass=$((pass+1))
 else
