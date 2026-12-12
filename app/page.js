@@ -97,7 +97,7 @@ export default function Home() {
           </Link>
           <Link href="/packs/meet-the-filipino-family" style={{ textDecoration: "none", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(16,185,129,0.3)", borderRadius: "1rem", padding: "1.25rem" }}>
             <div style={{ color: "#34d399", fontWeight: "800", marginBottom: "0.35rem" }}>Meet the Filipino Family</div>
-            <div style={{ color: "#94a3b8", fontSize: "0.9rem", lineHeight: 1.5 }}>55 phrases in three languages. US$14.99. Get Pack 1.</div>
+            <div style={{ color: "#94a3b8", fontSize: "0.9rem", lineHeight: 1.5 }}>54 phrases in three languages. US$14.99. Get Pack 1.</div>
           </Link>
           <Link href="/free/meeting-the-filipino-family" style={{ textDecoration: "none", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: "1rem", padding: "1.25rem" }}>
             <div style={{ color: "#e2e8f0", fontWeight: "800", marginBottom: "0.35rem" }}>Free 10-phrase sampler</div>

@@ -213,7 +213,7 @@ form_page /packs/meet-the-filipino-family
 SAMPLER_HREF="https://talkaphshop.gumroad.com/l/10-phrases-filipino-family"
 PACK1_HREF="https://talkaphshop.gumroad.com/l/meet-the-filipino-family"
 pack=$(curl -s "$BASE/packs/meet-the-filipino-family")
-if [[ "$pack" == *"Get Pack 1"* && "$pack" == *"href=\"$PACK1_HREF\""* && "$pack" == *"Get updates on new packs"* && "$pack" == *'data-form-endpoint="/api/forms"'* && "$pack" != *"coming soon"* && "$pack" != *"not up yet"* && "$pack" != *"Join the waitlist"* && "$pack" == *"$SAMPLER_HREF"* && "$pack" == *"US\$14.99"* && "$pack" == *"85 clips"* && "$pack" == *"Halong kamo"* && "$pack" == *"Oo / Huo"* && "$pack" != *"new_il_custom_halong_ka.mp3"* ]]; then
+if [[ "$pack" == *"Get Pack 1"* && "$pack" == *"href=\"$PACK1_HREF\""* && "$pack" == *"Get updates on new packs"* && "$pack" == *'data-form-endpoint="/api/forms"'* && "$pack" != *"coming soon"* && "$pack" != *"not up yet"* && "$pack" != *"Join the waitlist"* && "$pack" == *"$SAMPLER_HREF"* && "$pack" == *"US\$14.99"* && "$pack" == *"84 clips"* && "$pack" == *"54 phrases"* && "$pack" == *"27 Tagalog"* && "$pack" == *"32 Cebuano"* && "$pack" == *"25 Ilonggo"* && "$pack" != *"55 phrases"* && "$pack" != *"85 clips"* && "$pack" != *"26 Ilonggo"* && "$pack" == *"Halong kamo"* && "$pack" == *"Oo / Huo"* && "$pack" != *"new_il_custom_halong_ka.mp3"* ]]; then
   echo "PASS pack page links Get Pack 1 to Gumroad"
   pass=$((pass+1))
 else

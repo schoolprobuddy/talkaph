@@ -9,7 +9,7 @@ import { PACK1_GUMROAD_LABEL, PACK1_GUMROAD_URL, PACK1_PRICE_LABEL, SAMPLER_GUMR
 export const metadata = pageMetadata({
   title: "Meet the Filipino Family — Phrase Pack",
   description:
-    "55 phrases in Tagalog, Cebuano, and Ilonggo for a first visit to your partner's family. Audio where talkaPH already has a clip. US$14.99 on Gumroad.",
+    "54 phrases in Tagalog, Cebuano, and Ilonggo for a first visit to your partner's family. Audio where talkaPH already has a clip. US$14.99 on Gumroad.",
   path: "/packs/meet-the-filipino-family",
 });
 
@@ -55,7 +55,7 @@ export default function PackPage() {
           Meet the Filipino Family
         </h1>
         <p style={{ color: "#94a3b8", fontSize: "1.05rem", lineHeight: 1.7 }}>
-          55 phrases in Tagalog, Cebuano, and Ilonggo for the first visit to your partner&apos;s home. A PDF, audio where a clip already exists, cultural notes, and four short role-plays.
+          54 phrases in Tagalog, Cebuano, and Ilonggo for the first visit to your partner&apos;s home. A PDF, audio where a clip already exists, cultural notes, and four short role-plays.
         </p>
         <p style={{ color: "#fbbf24", fontWeight: "800", fontSize: "1.35rem", marginBottom: "0.25rem" }}>
           {PACK1_PRICE_LABEL}
@@ -66,7 +66,7 @@ export default function PackPage() {
           {INSIDE.map((item) => <li key={item} style={{ marginBottom: "0.45rem" }}>{item}</li>)}
         </ol>
         <p style={P}>
-          Audio included where available. Cebuano and Ilonggo recorded by a native speaker; Tagalog uses an AI voice. The pack has 85 clips: 27 Tagalog, 32 Cebuano, and 26 Ilonggo, out of 55 phrases in each language. The rest is text until those lines are recorded. Nothing here is sold as a full native-audio course in all three languages.
+          Audio included where available. Cebuano and Ilonggo recorded by a native speaker; Tagalog uses an AI voice. The pack has 84 clips: 27 Tagalog, 32 Cebuano, and 25 Ilonggo, out of 54 phrases in each language. The rest is text until those lines are recorded. Nothing here is sold as a full native-audio course in all three languages.
         </p>
 
         <h2 style={{ color: "#fbbf24", fontSize: "1.3rem" }}>A few lines you can hear now</h2>
