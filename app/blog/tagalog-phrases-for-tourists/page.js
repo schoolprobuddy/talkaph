@@ -66,7 +66,7 @@ export default function TagalogPhrasesForTouristsPage() {
           🌴 20 Tagalog Phrases Every Tourist Needs
         </h1>
         <p style={{ color: "#64748b", fontSize: "0.9rem", margin: "0 0 2.5rem" }}>
-          By Drew, native Filipino speaker · July 2026 · 7 min read
+          A Filipino in New Zealand · July 2026 · 7 min read
         </p>
 
         <p style={P}>

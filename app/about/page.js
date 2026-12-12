@@ -7,7 +7,7 @@ export const metadata = pageMetadata({
   title: `About ${SITE_NAME} — ${BRAND_TAGLINE}`,
   absoluteTitle: true,
   description:
-    "talkaPH is built by a Filipino in New Zealand. Free Tagalog, Cebuano, and Ilonggo phrases, how the audio is recorded, and how new lines are checked.",
+    "talkaPH is built by a Filipino living in New Zealand, with family members checking the phrases. Free Tagalog, Cebuano, and Ilonggo, and how the audio is recorded.",
   path: "/about",
 });
 
@@ -54,7 +54,7 @@ export default function AboutPage() {
         <div style={card}>
           <h2 style={{ color: "#fbbf24", fontWeight: "800", fontSize: "1.25rem", marginTop: 0 }}>Who is behind it</h2>
           <p style={body}>
-            talkaPH is built by Drew, a Filipino living in New Zealand. The site started from a practical gap: most courses teach Tagalog and call the job done. Travel a few hours south of Manila, or marry into a family from Cebu or Iloilo, and the language at the table changes.
+            talkaPH is built by a Filipino living in New Zealand, with family members checking the phrases. The site started from a practical gap: most courses teach Tagalog and call the job done. Travel a few hours south of Manila, or marry into a family from Cebu or Iloilo, and the language at the table changes.
           </p>
           <p style={{ ...body, marginBottom: 0 }}>
             Family members who grew up with these languages listen to the lines and say when a phrase is something they would actually use. That is the check behind the free pages. It is not a linguistics department. If a line is still waiting on that kind of listen, it stays off the free phrase lists. Questions and corrections go to{" "}

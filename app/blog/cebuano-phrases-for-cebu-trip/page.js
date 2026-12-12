@@ -75,7 +75,7 @@ export default function Page() {
           {"🏝️ Cebuano Phrases for Your Cebu Trip"}
         </h1>
         <p style={{ color: "#64748b", fontSize: "0.9rem", margin: "0 0 2.5rem" }}>
-          {"By Drew, native Filipino speaker · October 2026 · 7 min read"}
+          {"A Filipino in New Zealand · October 2026 · 7 min read"}
         </p>
         <p style={P}>
           {"Flying into Mactan-Cebu? Here's something a lot of visitors don't realise until they land: Cebu doesn't run on Tagalog. The local language is "}

@@ -75,7 +75,7 @@ export default function Page() {
           {"🌺 Ilonggo Phrases for Iloilo and Bacolod"}
         </h1>
         <p style={{ color: "#64748b", fontSize: "0.9rem", margin: "0 0 2.5rem" }}>
-          {"By Drew, native Filipino speaker · October 2026 · 6 min read"}
+          {"A Filipino in New Zealand · October 2026 · 6 min read"}
         </p>
         <p style={P}>
           {"Ask Filipinos which language sounds the sweetest, and a lot of them will say "}

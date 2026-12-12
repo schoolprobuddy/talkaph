@@ -75,7 +75,7 @@ export default function TagalogChristmasPhrasesPage() {
           Tagalog Christmas phrases: Maligayang Pasko, Noche Buena and Simbang Gabi
         </h1>
         <p style={{ color: "#64748b", fontSize: "0.9rem", margin: "0 0 2.5rem" }}>
-          By Drew, a Filipino in New Zealand · November 2026 · 8 min read
+          A Filipino in New Zealand · November 2026 · 8 min read
         </p>
 
         <p style={P}>

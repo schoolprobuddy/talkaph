@@ -75,7 +75,7 @@ export default function Page() {
           {"💛 Tagalog Phrases for OFW Families and Kids Abroad"}
         </h1>
         <p style={{ color: "#64748b", fontSize: "0.9rem", margin: "0 0 2.5rem" }}>
-          {"By Drew, native Filipino speaker · October 2026 · 7 min read"}
+          {"A Filipino in New Zealand · October 2026 · 7 min read"}
         </p>
         <p style={P}>
           {"Millions of Filipinos live and work overseas: nurses in the UK, seafarers on every ocean, caregivers in Canada, engineers in the Middle East, families building new lives in Australia, New Zealand and the US. And with them comes a whole generation of kids who grew up abroad, plus partners who married into a Filipino family."}
