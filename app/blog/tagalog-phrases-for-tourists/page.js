@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { AffiliateDisclosure, KlookLink } from "../../../components/KlookLink";
 import { RelatedGuides } from "../../../components/RelatedGuides";
 import SiteFooter from "../../../components/SiteFooter";
+import { KLOOK } from "../../../lib/klook.mjs";
 import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = pageMetadata({
@@ -150,6 +152,14 @@ export default function TagalogPhrasesForTouristsPage() {
           two-week trip. But plenty of visitors to the Philippines end up staying longer than
           planned, and it&apos;s not always because of the beaches.
         </p>
+
+        <SectionHeading icon="🗺️">Planning your trip?</SectionHeading>
+        <p style={P}>
+          The phrases above are for the moment you land. For the days around them, look at{" "}
+          <KlookLink href={KLOOK.manila}>things to do in Manila</KlookLink>
+          {" "}— Intramuros, the bay, and day trips out of the city.
+        </p>
+        <AffiliateDisclosure />
 
         <SectionHeading icon="💡">One last tip</SectionHeading>
         <p style={P}>

@@ -32,7 +32,7 @@ const sections = [
   },
   {
     title: "6. Affiliate links",
-    body: "Some guides may link to travel sites we have joined as an affiliate, including Klook, GetYourGuide, and Booking.com. If you book through one of those links we may earn a commission. The price you pay is set by that site, not by talkaPH. Those companies have their own privacy policies, and a click leaves talkaph.com. An affiliate relationship is not a recommendation of every tour they sell.",
+    body: "Some guides may link to travel sites we have joined as an affiliate, including Klook, GetYourGuide, and Booking.com. If you book through one of those links we may earn a small commission at no extra cost to you. The price you pay is set by that site, not by talkaPH. Those companies have their own privacy policies, and a click leaves talkaph.com. An affiliate relationship is not a recommendation of every tour they sell.",
   },
   {
     title: "7. Email we send",

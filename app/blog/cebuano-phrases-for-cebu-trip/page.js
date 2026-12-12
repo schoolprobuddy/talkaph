@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { AffiliateDisclosure, KlookLink } from "../../../components/KlookLink";
 import { RelatedGuides } from "../../../components/RelatedGuides";
 import SiteFooter from "../../../components/SiteFooter";
+import { KLOOK } from "../../../lib/klook.mjs";
 import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = {
@@ -200,8 +202,13 @@ export default function Page() {
         </p>
         <SectionHeading icon="🌊">{"Out on the islands"}</SectionHeading>
         <p style={P}>
-          {"Cebu is a jumping-off point for some of the best day trips in the Philippines: island hopping off Mactan, the sardine run at Moalboal, canyoneering down to Kawasan Falls, or slower days on Bantayan and Malapascua. A few last phrases come in handy here."}
+          {"Cebu is a jumping-off point for some of the best day trips in the Philippines: island hopping off Mactan, the sardine run at Moalboal, canyoneering down to Kawasan Falls, or slower days on Bantayan and Malapascua. A few last phrases come in handy here. When you are ready to book the day around them, start with "}
+          <KlookLink href={KLOOK.cebu}>{"things to do in Cebu"}</KlookLink>
+          {". If Bohol is on the same trip, "}
+          <KlookLink href={KLOOK.bohol}>{"things to do in Bohol"}</KlookLink>
+          {" is the matching page."}
         </p>
+        <AffiliateDisclosure />
         <Phrase tagalog="Init karon" pron="EE-nit kah-RON" meaning="It's hot today" />
         <Phrase tagalog="Kadiyot lang" pron="kah-DEE-yot lang" meaning="Just a moment" />
         <Phrase tagalog="Palihug tabangi ko" pron="pah-LEE-hoog tah-BAH-ngee koh" meaning="Please help me" />
