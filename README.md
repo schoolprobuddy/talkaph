@@ -50,7 +50,7 @@ Until that binding exists, `POST /api/forms` returns 503 and the pages show the 
 
 ## Gumroad
 
-`PACK1_GUMROAD_URL` is empty, so Meet the Filipino Family shows **Join the waitlist**. When it is set, the button reads `Buy on Gumroad — US$14.99 (launch week US$11.99 with code WAITLIST)`. `SAMPLER_GUMROAD_URL` is the free pay-what-you-want sampler on `talkaphshop.gumroad.com`. The on-site email form needs the D1 binding, so the sampler page does not use it.
+`PACK1_GUMROAD_URL` is `https://talkaphshop.gumroad.com/l/meet-the-filipino-family`. The pack page button reads **Get Pack 1** and shows US$14.99. Until the end of 20 Dec 2026 New Zealand time the page also shows `Use code WAITLIST for US$3 off until 20 Dec.` The email form stays as **Get updates on new packs** and still posts `kind: "waitlist"` to `/api/forms`. `SAMPLER_GUMROAD_URL` is the free pay-what-you-want sampler on `talkaphshop.gumroad.com`. The sampler page does not use the on-site email form.
 
 ## IndexNow
 

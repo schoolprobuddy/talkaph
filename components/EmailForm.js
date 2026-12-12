@@ -82,7 +82,7 @@ function builtinSuccess(kind) {
   if (kind === "waitlist") {
     return (
       <p style={{ color: "#86efac", fontWeight: "700", margin: 0 }}>
-        You&apos;re on the list. We&apos;ll write from hello@talkaph.com when the pack is ready.
+        You&apos;re on the list. We&apos;ll write from hello@talkaph.com when a new pack is ready.
       </p>
     );
   }

@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { EmailForm } from "../../../components/EmailForm";
 import { GuidePhrase } from "../../../components/GuidePhrase";
+import { PackCodeLine } from "../../../components/PackCodeLine";
 import SiteFooter from "../../../components/SiteFooter";
 import { pageMetadata } from "../../../lib/seo";
-import { PACK1_GUMROAD_LABEL, PACK1_GUMROAD_URL, SAMPLER_GUMROAD_URL, gumroadCta } from "../../../lib/products.mjs";
+import { PACK1_GUMROAD_LABEL, PACK1_GUMROAD_URL, PACK1_PRICE_LABEL, SAMPLER_GUMROAD_URL, showPackCode } from "../../../lib/products.mjs";
 
 export const metadata = pageMetadata({
   title: "Meet the Filipino Family — Phrase Pack",
   description:
-    "55 phrases in Tagalog, Cebuano, and Ilonggo for a first visit to your partner's family. Audio where talkaPH already has a clip. US$14.99, launch week US$11.99 with code WAITLIST.",
+    "55 phrases in Tagalog, Cebuano, and Ilonggo for a first visit to your partner's family. Audio where talkaPH already has a clip. US$14.99 on Gumroad.",
   path: "/packs/meet-the-filipino-family",
 });
 
@@ -30,8 +31,6 @@ const INSIDE = [
 ];
 
 export default function PackPage() {
-  const cta = gumroadCta(PACK1_GUMROAD_URL);
-
   return (
     <main style={{
       minHeight: "100vh",
@@ -59,10 +58,7 @@ export default function PackPage() {
           55 phrases in Tagalog, Cebuano, and Ilonggo for the first visit to your partner&apos;s home. A PDF, audio where a clip already exists, cultural notes, and four short role-plays.
         </p>
         <p style={{ color: "#fbbf24", fontWeight: "800", fontSize: "1.35rem", marginBottom: "0.25rem" }}>
-          US$14.99
-        </p>
-        <p style={{ color: "#cbd5e1", marginTop: 0 }}>
-          Launch week is US$11.99 with code <strong style={{ color: "#fff" }}>WAITLIST</strong>. There is no checkout on this page.
+          {PACK1_PRICE_LABEL}
         </p>
 
         <h2 style={{ color: "#fbbf24", fontSize: "1.3rem" }}>What&apos;s inside</h2>
@@ -118,32 +114,26 @@ export default function PackPage() {
           padding: "1.5rem",
           marginTop: "2rem",
         }}>
-          {cta.mode === "gumroad" ? (
-            <>
-              <p style={{ color: "#cbd5e1", marginTop: 0 }}>
-                The pack is sold on Gumroad. The launch price is for the first week.
-              </p>
-              <a href={cta.href} target="_blank" rel="noopener noreferrer" style={{
-                display: "inline-block",
-                background: "#fbbf24",
-                color: "#0f172a",
-                textDecoration: "none",
-                borderRadius: "999px",
-                padding: "0.85rem 1.25rem",
-                fontWeight: "800",
-              }}>
-                {PACK1_GUMROAD_LABEL}
-              </a>
-            </>
-          ) : (
-            <>
-              <h2 style={{ color: "#fff", fontSize: "1.2rem", marginTop: 0 }}>Join the waitlist</h2>
-              <p style={{ color: "#94a3b8" }}>
-                The Gumroad link is not up yet. Leave your email and you will get the launch note. Launch week is US$11.99 with code WAITLIST, then the price is US$14.99.
-              </p>
-              <EmailForm kind="waitlist" buttonLabel="Join the waitlist" />
-            </>
-          )}
+          <p style={{ color: "#fbbf24", fontWeight: "800", fontSize: "1.35rem", marginTop: 0, marginBottom: "0.35rem" }}>
+            {PACK1_PRICE_LABEL}
+          </p>
+          {showPackCode() ? <PackCodeLine /> : null}
+          <a href={PACK1_GUMROAD_URL} target="_blank" rel="noopener noreferrer" style={{
+            display: "inline-block",
+            background: "#fbbf24",
+            color: "#0f172a",
+            textDecoration: "none",
+            borderRadius: "999px",
+            padding: "0.85rem 1.25rem",
+            fontWeight: "800",
+          }}>
+            {PACK1_GUMROAD_LABEL}
+          </a>
+          <h2 style={{ color: "#fff", fontSize: "1.2rem", marginTop: "1.75rem", marginBottom: "0.35rem" }}>Get updates on new packs</h2>
+          <p style={{ color: "#94a3b8" }}>
+            Leave your email and we will write from hello@talkaph.com when another pack is ready.
+          </p>
+          <EmailForm kind="waitlist" buttonLabel="Get updates on new packs" />
           <p style={{ color: "#94a3b8", marginBottom: 0, marginTop: "1rem" }}>
             Want a shorter start? The{" "}
             <a href={SAMPLER_GUMROAD_URL} style={linkStyle}>free 10-phrase sampler</a>
