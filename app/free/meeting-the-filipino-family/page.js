@@ -49,7 +49,7 @@ export default function FreeSamplerPage() {
         <p style={{ color: "#cbd5e1", lineHeight: 1.7 }}>
           In Tagalog, Cebuano (Bisaya), and Ilonggo (Hiligaynon). Learn the column for your partner&apos;s family&apos;s region. The longer{" "}
           <Link href="/packs/meet-the-filipino-family" style={linkStyle}>Meet the Filipino Family pack</Link>
-          {" "}has 55 phrases in each language.{" "}
+          {" "}has 54 phrases in each language.{" "}
           <a href={PACK1_GUMROAD_URL} target="_blank" rel="noopener noreferrer" style={linkStyle}>Get Pack 1</a>
           {" "}on Gumroad (US$14.99). These ten are the card at the back of it.
         </p>
