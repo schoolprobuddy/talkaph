@@ -309,7 +309,7 @@ function CourseMap({ profile, langProfile, course, minutes, dueCount, download, 
           talka<span style={{ color: "#fbbf24" }}>PH</span>
         </Link>
       </header>
-      <Tarsi message="Kumusta! Pick a language and tap Start." />
+      <Tarsi message="Kumusta! Pick a language and tap Start." size={72} />
       <h1 style={h1}>Choose your language</h1>
       <div style={{ display: "grid", gap: 10 }} role="group" aria-label="Choose your language">
         {APP_LANGUAGES.map((item) => {
@@ -355,7 +355,7 @@ function CourseMap({ profile, langProfile, course, minutes, dueCount, download, 
                           data-lesson-id={lesson.id}
                           data-unlocked={unlocked ? "true" : "false"}
                           disabled={!unlocked}
-                          aria-label={unlocked ? undefined : "Finish the lesson before to unlock"}
+                          aria-label={unlocked ? undefined : "Finish the previous lesson to unlock"}
                           onClick={() => onOpenLesson(lesson)}
                           style={{
                             ...node,
@@ -367,7 +367,7 @@ function CourseMap({ profile, langProfile, course, minutes, dueCount, download, 
                           <span style={{ fontSize: "1.15rem", fontWeight: 800 }}>{done ? "✓" : unlocked ? lesson.part : <LockIcon />}</span>
                           <span style={{ fontSize: "0.72rem", fontWeight: 700, color: "inherit" }}>{lesson.phrases.length} phrases</span>
                         </button>
-                        {!unlocked && <span style={lockHint}>Finish the lesson before to unlock</span>}
+                        {!unlocked && <span style={lockHint}>Finish the previous lesson to unlock</span>}
                       </div>
                     );
                   })}
@@ -835,7 +835,7 @@ const shell = {
   justifyContent: "center",
 };
 const column = { width: "100%", maxWidth: 480, minHeight: "100vh", position: "relative" };
-const screen = { padding: "16px 16px 108px" };
+const screen = { padding: "16px 16px 200px" };
 const topBar = { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 };
 const logo = { color: "#fff", textDecoration: "none", fontWeight: 800, fontSize: "1.35rem" };
 const h1 = { fontSize: "1.55rem", lineHeight: 1.15, margin: "8px 0 4px" };
@@ -850,7 +850,7 @@ const track = { height: 8, borderRadius: 999, background: "rgba(255,255,255,0.08
 const fill = { height: "100%", background: "#fbbf24", borderRadius: 999 };
 const chip = { borderRadius: 999, border: "1px solid rgba(255,255,255,0.16)", background: "transparent", color: "#e2e8f0", padding: "8px 12px", fontWeight: 700, minHeight: 44 };
 const chipOn = { background: "#fbbf24", color: "#0f172a", borderColor: "#fbbf24" };
-const langCard = { border: "2px solid rgba(255,255,255,0.16)", background: "rgba(255,255,255,0.06)", color: "#fff", borderRadius: 18, padding: "16px 18px", display: "grid", gap: 4, minHeight: 84, cursor: "pointer", textAlign: "left" };
+const langCard = { border: "2px solid rgba(255,255,255,0.16)", background: "rgba(255,255,255,0.06)", color: "#fff", borderRadius: 18, padding: "14px 18px", display: "grid", gap: 2, minHeight: 72, cursor: "pointer", textAlign: "left" };
 const langCardOn = { borderColor: "#fbbf24", background: "rgba(251,191,36,0.14)" };
 const startHere = { color: "#0f172a", background: "#fbbf24", fontWeight: 800, fontSize: "0.75rem", borderRadius: 999, padding: "4px 10px", marginBottom: 6 };
 const lockHint = { color: "#e2e8f0", fontSize: "0.75rem", fontWeight: 700, textAlign: "center", marginTop: 6, lineHeight: 1.3 };
@@ -862,7 +862,7 @@ const reviewRow = { width: "100%", marginTop: 10, padding: "12px 14px", borderRa
 const pill = { minWidth: 28, height: 28, borderRadius: 999, background: "#fbbf24", color: "#0f172a", fontWeight: 800, display: "inline-flex", alignItems: "center", justifyContent: "center" };
 const sectionLabel = { color: "#fbbf24", fontSize: "0.78rem", letterSpacing: "0.14em", textTransform: "uppercase", margin: "0 0 8px" };
 const unitTitle = { fontSize: "1rem", margin: "0 0 8px" };
-const path = { display: "flex", flexDirection: "column", alignItems: "center" };
+const path = { display: "flex", flexDirection: "column", alignItems: "center", paddingBottom: 48 };
 const connector = { width: 4, height: 18 };
 const node = { width: 92, minHeight: 72, borderRadius: 24, border: "2px solid rgba(251,191,36,0.45)", background: "rgba(15,23,42,0.35)", color: "#fff", display: "grid", placeItems: "center", gap: 2, cursor: "pointer" };
 const nodeCurrent = { background: "#fbbf24", color: "#0f172a", borderColor: "#fbbf24" };
