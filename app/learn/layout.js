@@ -7,7 +7,7 @@ export const metadata = {
   ...pageMetadata({
     title,
     description:
-      "Pick Tagalog, Cebuano (Bisaya), or Ilonggo (Hiligaynon) and learn Filipino the way it's spoken, with free native audio.",
+      "Pick Tagalog, Cebuano (Bisaya), or Ilonggo (Hiligaynon) and learn Filipino the way it's spoken, with free phrase audio.",
     path: "/learn",
   }),
   // A plain string title would drop the root "%s | talkaPH" template, so

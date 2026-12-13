@@ -1,4 +1,9 @@
 import Link from "next/link";
+import { AffiliateDisclosure, KlookLink } from "../../../components/KlookLink";
+import { TripCards } from "../../../components/TripCard";
+import { RelatedGuides } from "../../../components/RelatedGuides";
+import SiteFooter from "../../../components/SiteFooter";
+import { KLOOK } from "../../../lib/klook.mjs";
 import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = pageMetadata({
@@ -64,7 +69,7 @@ export default function TagalogPhrasesForTouristsPage() {
           🌴 20 Tagalog Phrases Every Tourist Needs
         </h1>
         <p style={{ color: "#64748b", fontSize: "0.9rem", margin: "0 0 2.5rem" }}>
-          By Drew, native Filipino speaker · July 2026 · 7 min read
+          A Filipino in New Zealand · July 2026 · 7 min read
         </p>
 
         <p style={P}>
@@ -149,6 +154,15 @@ export default function TagalogPhrasesForTouristsPage() {
           planned, and it&apos;s not always because of the beaches.
         </p>
 
+        <SectionHeading icon="🗺️">Planning your trip?</SectionHeading>
+        <p style={P}>
+          The phrases above are for the moment you land. For the days around them, look at{" "}
+          <KlookLink href={KLOOK.manila}>things to do in Manila</KlookLink>
+          {" "}— Intramuros, the bay, and day trips out of the city.
+        </p>
+        <TripCards ids={["manila"]} />
+        <AffiliateDisclosure />
+
         <SectionHeading icon="💡">One last tip</SectionHeading>
         <p style={P}>
           Don&apos;t worry about perfect pronunciation. Tagalog is mercifully phonetic — words sound
@@ -178,7 +192,7 @@ export default function TagalogPhrasesForTouristsPage() {
               Ready to hear these phrases? 🔊
             </p>
             <p style={{ color: "#94a3b8", fontSize: "0.9rem", margin: "0.25rem 0 0" }}>
-              270+ phrases with native audio in Tagalog, Cebuano, and Ilonggo.
+              270+ phrases with audio in Tagalog, Cebuano, and Ilonggo.
             </p>
           </div>
           <Link href="/learn/tagalog" style={{
@@ -189,19 +203,16 @@ export default function TagalogPhrasesForTouristsPage() {
             Start learning free →
           </Link>
         </div>
+        <RelatedGuides
+          learn={{ href: "/learn/tagalog", label: "Tagalog phrases" }}
+          guides={[
+            { href: "/blog/tagalog-phrases-for-ofw-families", title: "Tagalog phrases for OFW families" },
+            { href: "/blog/tagalog-christmas-phrases", title: "Tagalog Christmas phrases" },
+            { href: "/blog/cebuano-phrases-for-cebu-trip", title: "Cebuano phrases for a Cebu trip" },
+          ]}
+        />
       </article>
-
-      <footer style={{ textAlign: "center", padding: "2rem 1rem", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-        <nav style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "1.5rem", marginBottom: "1rem" }}>
-          <Link href="/" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>🏠 Home</Link>
-          <Link href="/learn" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Learn</Link>
-          <Link href="/blog" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Blog</Link>
-          <Link href="/about" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>About</Link>
-          <Link href="/privacy" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Privacy Policy</Link>
-          <a href="https://www.facebook.com/profile.php?id=61591506690001" target="_blank" rel="noopener noreferrer" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Facebook</a>    
-        </nav>
-        <p style={{ color: "#475569", fontSize: "0.8rem", margin: 0 }}>© 2026 talkaPH - Learn Filipino languages</p>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

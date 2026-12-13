@@ -1,4 +1,9 @@
 import Link from "next/link";
+import { AffiliateDisclosure, KlookLink } from "../../../components/KlookLink";
+import { TripCards } from "../../../components/TripCard";
+import { RelatedGuides } from "../../../components/RelatedGuides";
+import SiteFooter from "../../../components/SiteFooter";
+import { KLOOK } from "../../../lib/klook.mjs";
 import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = {
@@ -73,7 +78,7 @@ export default function Page() {
           {"🏝️ Cebuano Phrases for Your Cebu Trip"}
         </h1>
         <p style={{ color: "#64748b", fontSize: "0.9rem", margin: "0 0 2.5rem" }}>
-          {"By Drew, native Filipino speaker · October 2026 · 7 min read"}
+          {"A Filipino in New Zealand · October 2026 · 7 min read"}
         </p>
         <p style={P}>
           {"Flying into Mactan-Cebu? Here's something a lot of visitors don't realise until they land: Cebu doesn't run on Tagalog. The local language is "}
@@ -198,8 +203,14 @@ export default function Page() {
         </p>
         <SectionHeading icon="🌊">{"Out on the islands"}</SectionHeading>
         <p style={P}>
-          {"Cebu is a jumping-off point for some of the best day trips in the Philippines: island hopping off Mactan, the sardine run at Moalboal, canyoneering down to Kawasan Falls, or slower days on Bantayan and Malapascua. A few last phrases come in handy here."}
+          {"Cebu is a jumping-off point for some of the best day trips in the Philippines: island hopping off Mactan, the sardine run at Moalboal, canyoneering down to Kawasan Falls, or slower days on Bantayan and Malapascua. A few last phrases come in handy here. When you are ready to book the day around them, start with "}
+          <KlookLink href={KLOOK.cebu}>{"things to do in Cebu"}</KlookLink>
+          {". If Bohol is on the same trip, "}
+          <KlookLink href={KLOOK.bohol}>{"things to do in Bohol"}</KlookLink>
+          {" is the matching page."}
         </p>
+        <TripCards ids={["cebu", "bohol"]} />
+        <AffiliateDisclosure />
         <Phrase tagalog="Init karon" pron="EE-nit kah-RON" meaning="It's hot today" />
         <Phrase tagalog="Kadiyot lang" pron="kah-DEE-yot lang" meaning="Just a moment" />
         <Phrase tagalog="Palihug tabangi ko" pron="pah-LEE-hoog tah-BAH-ngee koh" meaning="Please help me" />
@@ -268,19 +279,15 @@ export default function Page() {
             {"Listen to free Cebuano phrases →"}
           </Link>
         </div>
+        <RelatedGuides
+          learn={{ href: "/learn/cebuano", label: "Cebuano phrases" }}
+          guides={[
+            { href: "/blog/tagalog-phrases-for-tourists", title: "Tagalog phrases for tourists" },
+            { href: "/blog/ilonggo-phrases-iloilo-bacolod", title: "Ilonggo phrases for Iloilo and Bacolod" },
+          ]}
+        />
       </article>
-
-      <footer style={{ textAlign: "center", padding: "2rem 1rem", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-        <nav style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "1.5rem", marginBottom: "1rem" }}>
-          <Link href="/" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>🏠 Home</Link>
-          <Link href="/learn" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Learn</Link>
-          <Link href="/blog" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Blog</Link>
-          <Link href="/about" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>About</Link>
-          <Link href="/privacy" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Privacy Policy</Link>
-          <a href="https://www.facebook.com/profile.php?id=61591506690001" target="_blank" rel="noopener noreferrer" style={{ color: "#94a3b8", textDecoration: "none", fontSize: "0.9rem" }}>Facebook</a>
-        </nav>
-        <p style={{ color: "#475569", fontSize: "0.8rem", margin: 0 }}>© 2026 talkaPH - Learn Filipino languages</p>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

@@ -1,0 +1,31 @@
+// The Worker runs first so www.talkaph.com can 301 to the apex in code,
+// and so /api/forms can write to D1. Pages and audio still come from ./out
+// through env.ASSETS. run_worker_first bills each request as a Worker
+// invocation (free plan: 100,000 requests a day). That is the tradeoff for
+// doing the host redirect here instead of in a dashboard rule.
+//
+// The D1 database talkaph-forms already exists. database_id below is that
+// database. Apply schema/forms.sql with:
+//   npx wrangler d1 execute talkaph-forms --remote --file=schema/forms.sql
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "talkaph",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-10-24",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "TALKAPH_DB",
+      "database_name": "talkaph-forms",
+      "database_id": "a870d7f4-dc22-4fba-9c2d-5b0f02cb4f2f"
+    }
+  ],
+  "workers_dev": true,
+  "preview_urls": true
+}
