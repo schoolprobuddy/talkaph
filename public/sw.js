@@ -1,9 +1,9 @@
-/* talkaPH practice app 0.2.0-beta.
+/* talkaPH practice app 0.3.0-beta.
    Scope is the whole origin so the shell at /app can be controlled.
    Requests outside the app are ignored. Cache names are versioned so an
    update drops the previous shell and audio caches instead of serving them. */
-const SHELL_CACHE = "talkaph-app-shell-v2";
-const AUDIO_CACHE = "talkaph-audio-v2";
+const SHELL_CACHE = "talkaph-app-shell-v3";
+const AUDIO_CACHE = "talkaph-audio-v3";
 
 function isAudio(path) {
   return path.endsWith(".mp3");

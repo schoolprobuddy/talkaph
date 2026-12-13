@@ -10,10 +10,14 @@ import {
   findLesson,
   phrasesById,
   pickReviewPhrases,
+  plainVariant,
   summarizeSession,
 } from "../../lib/phrases";
 import { APP_VERSION } from "../../lib/version";
 import { downloadLanguageOffline } from "../../lib/offline";
+import { ExerciseCard } from "./exercises.mjs";
+import { PlayControl } from "./PlayControl.mjs";
+import Tarsi from "./Tarsi";
 import {
   addMinutes,
   emptyProfile,
@@ -29,17 +33,7 @@ import {
   updateLanguage,
 } from "../../lib/progress";
 
-const phraseById = phrasesById;
 const FEEDBACK_MAIL = `mailto:hello@talkaph.com?subject=${encodeURIComponent(`talkaPH beta ${APP_VERSION} feedback`)}`;
-
-let currentAudio = null;
-function playFile(filename) {
-  if (!filename || typeof Audio === "undefined") return;
-  if (currentAudio) currentAudio.pause();
-  const audio = new Audio(`/${filename.replace(/^\//, "")}`);
-  currentAudio = audio;
-  audio.play().catch(() => {});
-}
 
 function formatMin(value) {
   const rounded = Math.round(Number(value || 0) * 10) / 10;
@@ -314,40 +308,10 @@ function CourseMap({ profile, langProfile, course, minutes, dueCount, download, 
         <Link href="/" style={logo}>
           talka<span style={{ color: "#fbbf24" }}>PH</span>
         </Link>
-        <div style={{ display: "flex", gap: 8 }}>
-          <Stat label="Day streak" value={`${langProfile.streak}`} icon="🔥" />
-          <Stat label="Experience points" value={`${langProfile.xp}`} icon="✦" />
-        </div>
       </header>
-      <h1 style={h1}>Practice {language.name}</h1>
-      <p style={{ ...mutedText, marginTop: 0 }}>Native audio. Progress stays on this device, separately for each language.</p>
-      <div style={goalCard}>
-        <div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
-          <span style={{ fontWeight: 800 }}>Daily goal</span>
-          <span style={mutedText}>
-            {formatMin(minutes)} / {goal} min
-          </span>
-        </div>
-        <div style={track} aria-hidden="true">
-          <div style={{ ...fill, width: `${pct}%` }} />
-        </div>
-        <div style={{ display: "flex", gap: 8 }}>
-          {[5, 10, 15].map((option) => (
-            <button
-              key={option}
-              type="button"
-              data-testid="daily-goal"
-              data-goal={option}
-              aria-pressed={goal === option}
-              onClick={() => onGoal(option)}
-              style={{ ...chip, ...(goal === option ? chipOn : null), flex: 1 }}
-            >
-              {option} min
-            </button>
-          ))}
-        </div>
-      </div>
-      <div style={{ display: "grid", gap: 6 }} role="group" aria-label="Choose a language">
+      <Tarsi message="Kumusta! Pick a language and tap Start." size={72} />
+      <h1 style={h1}>Choose your language</h1>
+      <div style={{ display: "grid", gap: 10 }} role="group" aria-label="Choose your language">
         {APP_LANGUAGES.map((item) => {
           const selected = item.id === course.lang;
           return (
@@ -358,38 +322,14 @@ function CourseMap({ profile, langProfile, course, minutes, dueCount, download, 
               data-lang={item.id}
               aria-pressed={selected}
               onClick={() => onSelectLanguage(item.id)}
-              style={{ ...langCard, cursor: "pointer", textAlign: "left", ...(selected ? { borderColor: "rgba(251,191,36,0.7)" } : null) }}
+              style={{ ...langCard, ...(selected ? langCardOn : null) }}
             >
-              <strong>{item.name}</strong>
-              <span style={tiny}>{item.description}</span>
+              <span style={{ fontSize: "1.25rem", fontWeight: 800 }}>{item.name}</span>
+              <span style={{ color: "#fbbf24", fontWeight: 800, fontSize: "1.05rem" }}>{item.greeting}</span>
             </button>
           );
         })}
       </div>
-      <button
-        type="button"
-        data-testid="download-offline"
-        onClick={onDownload}
-        disabled={download.state === "working"}
-        style={{ ...secondaryBtn, marginTop: 8 }}
-      >
-        {download.state === "working"
-          ? `Downloading… ${Math.round(download.pct * 100)}%`
-          : `Download ${language.name} for offline`}
-      </button>
-      {langProfile.offlineReady && download.state !== "working" && (
-        <p style={{ ...tiny, margin: "8px 0 0" }}>{language.name} audio is saved on this device.</p>
-      )}
-      {download.error && <p style={errorText}>{download.error}</p>}
-      <button type="button" onClick={() => onNavigate("/review")} style={reviewRow}>
-        <span>
-          <strong>Review</strong>
-          <span style={{ ...tiny, display: "block" }}>
-            {dueCount ? `${dueCount} due` : "Leitner boxes · nothing due yet"}
-          </span>
-        </span>
-        <span style={pill}>{dueCount}</span>
-      </button>
       {PHRASE_TABS.map(([tab, label]) => (
         <section key={tab} style={{ marginTop: 14 }}>
           <h2 style={sectionLabel}>{label}</h2>
@@ -406,14 +346,16 @@ function CourseMap({ profile, langProfile, course, minutes, dueCount, download, 
                     const done = langProfile.completedLessons.includes(lesson.id);
                     const isCurrent = current && current.id === lesson.id;
                     return (
-                      <div key={lesson.id} style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+                      <div key={lesson.id} style={{ display: "flex", flexDirection: "column", alignItems: "center", maxWidth: 220 }}>
                         {index > 0 && <div style={{ ...connector, background: unlocked ? "rgba(251,191,36,0.8)" : "rgba(255,255,255,0.12)" }} />}
+                        {isCurrent && <span data-testid="start-here" style={startHere}>Start here</span>}
                         <button
                           type="button"
                           data-testid="lesson-node"
                           data-lesson-id={lesson.id}
                           data-unlocked={unlocked ? "true" : "false"}
                           disabled={!unlocked}
+                          aria-label={unlocked ? undefined : "Finish the previous lesson to unlock"}
                           onClick={() => onOpenLesson(lesson)}
                           style={{
                             ...node,
@@ -422,9 +364,10 @@ function CourseMap({ profile, langProfile, course, minutes, dueCount, download, 
                             ...(!unlocked ? nodeLocked : null),
                           }}
                         >
-                          <span style={{ fontSize: "1.15rem", fontWeight: 800 }}>{done ? "✓" : lesson.part}</span>
+                          <span style={{ fontSize: "1.15rem", fontWeight: 800 }}>{done ? "✓" : unlocked ? lesson.part : <LockIcon />}</span>
                           <span style={{ fontSize: "0.72rem", fontWeight: 700, color: "inherit" }}>{lesson.phrases.length} phrases</span>
                         </button>
+                        {!unlocked && <span style={lockHint}>Finish the previous lesson to unlock</span>}
                       </div>
                     );
                   })}
@@ -433,6 +376,62 @@ function CourseMap({ profile, langProfile, course, minutes, dueCount, download, 
             ))}
         </section>
       ))}
+      <div data-testid="practice-tools" style={{ marginTop: 28, display: "grid", gap: 10 }}>
+        <div style={{ display: "flex", gap: 8 }}>
+          <Stat label="Day streak" value={`${langProfile.streak}`} icon="🔥" />
+          <Stat label="Experience points" value={`${langProfile.xp}`} icon="✦" />
+        </div>
+        <div style={goalCard}>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
+            <span style={{ fontWeight: 800 }}>Daily goal</span>
+            <span style={mutedText}>
+              {formatMin(minutes)} / {goal} min
+            </span>
+          </div>
+          <div style={track} aria-hidden="true">
+            <div style={{ ...fill, width: `${pct}%` }} />
+          </div>
+          <div style={{ display: "flex", gap: 8 }}>
+            {[5, 10, 15].map((option) => (
+              <button
+                key={option}
+                type="button"
+                data-testid="daily-goal"
+                data-goal={option}
+                aria-pressed={goal === option}
+                onClick={() => onGoal(option)}
+                style={{ ...chip, ...(goal === option ? chipOn : null), flex: 1 }}
+              >
+                {option} min
+              </button>
+            ))}
+          </div>
+        </div>
+        <button
+          type="button"
+          data-testid="download-offline"
+          onClick={onDownload}
+          disabled={download.state === "working"}
+          style={secondaryBtn}
+        >
+          {download.state === "working"
+            ? `Downloading… ${Math.round(download.pct * 100)}%`
+            : `Download ${language.name} for offline`}
+        </button>
+        {langProfile.offlineReady && download.state !== "working" && (
+          <p style={{ ...tiny, margin: 0 }}>{language.name} audio is saved on this device.</p>
+        )}
+        {download.error && <p style={{ ...errorText, margin: 0 }}>{download.error}</p>}
+        <button type="button" onClick={() => onNavigate("/review")} style={{ ...reviewRow, marginTop: 0 }}>
+          <span>
+            <strong>Phrases to review</strong>
+            <span style={{ ...tiny, display: "block" }}>
+              {dueCount ? `${dueCount} due` : "Nothing to review yet"}
+            </span>
+          </span>
+          <span style={pill}>{dueCount}</span>
+        </button>
+      </div>
       <p style={{ ...tiny, marginTop: 18 }}>
         {APP_VERSION}
         {" · "}
@@ -445,6 +444,15 @@ function CourseMap({ profile, langProfile, course, minutes, dueCount, download, 
         </button>
       </p>
     </main>
+  );
+}
+
+function LockIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor" />
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" strokeWidth="2" />
+    </svg>
   );
 }
 
@@ -534,13 +542,7 @@ function ReviewSession({ due, today, course, onExit, onFinish, onGrade }) {
         </button>
         <h1 style={h1}>Review</h1>
         <p style={mutedText}>No phrases are due today. Phrases join the queue after a lesson.</p>
-        <ol style={leitnerList}>
-          <li>Box 1 · daily</li>
-          <li>Box 2 · every 2 days</li>
-          <li>Box 3 · every 4 days</li>
-          <li>Box 4 · weekly</li>
-          <li>Box 5 · mastered</li>
-        </ol>
+        <p style={mutedText}>Phrases to review come back after a day, then 2 days, 4 days, and a week. After that they are mastered.</p>
       </main>
     );
   }
@@ -616,232 +618,6 @@ function LessonRunner({ lang, title, subtitle, exercises, onExit, onFinish, onGr
   );
 }
 
-function ExerciseCard({ exercise, onResult }) {
-  if (exercise.type === "match") return <MatchExercise exercise={exercise} onResult={onResult} />;
-  if (exercise.type === "flashcard") return <FlashExercise exercise={exercise} onResult={onResult} />;
-  return <ChoiceExercise exercise={exercise} onResult={onResult} />;
-}
-
-function ChoiceExercise({ exercise, onResult }) {
-  const [picked, setPicked] = useState(null);
-  const phrase = phraseById.get(exercise.phraseId);
-  const prompts = {
-    "listen-meaning": "Listen and choose the meaning",
-    "read-phrase": "Read the English and choose the phrase",
-    "listen-phrase": "Listen and choose the written phrase",
-  };
-
-  function pick(id) {
-    if (picked) return;
-    setPicked(id);
-    playFile(phrase.audio);
-  }
-
-  return (
-    <section data-answer-id={exercise.answerId} aria-live="polite">
-      <p style={kicker}>{prompts[exercise.type]}</p>
-      {exercise.type === "read-phrase" ? (
-        <div style={promptCard}>{exercise.prompt}</div>
-      ) : (
-        <button type="button" data-testid="play-audio" onClick={() => playFile(phrase.audio)} style={playBtn} aria-label={`Play audio: ${phrase.text}`}>
-          ▶
-        </button>
-      )}
-      <div style={{ display: "grid", gap: 10 }}>
-        {exercise.options.map((option) => {
-          const isAnswer = option.id === exercise.answerId;
-          const isPicked = option.id === picked;
-          const tone = !picked ? choiceBtn : isAnswer ? choiceRight : isPicked ? choiceWrong : choiceDim;
-          return (
-            <button
-              key={option.id}
-              type="button"
-              data-testid="choice"
-              data-choice-id={option.id}
-              lang={exercise.type === "listen-meaning" ? "en" : "tl"}
-              onClick={() => pick(option.id)}
-              style={tone}
-            >
-              {option.label}
-            </button>
-          );
-        })}
-      </div>
-      {picked && (
-        <div style={{ marginTop: 16 }}>
-          <p style={{ fontWeight: 800, color: picked === exercise.answerId ? "#86efac" : "#fca5a5" }}>
-            {picked === exercise.answerId ? "Correct" : "Not quite"}
-          </p>
-          <p lang="tl" style={{ fontWeight: 800, margin: "4px 0" }}>
-            {phrase.text}
-          </p>
-          <p style={{ ...mutedText, marginTop: 0 }}>{phrase.english}</p>
-          <button
-            type="button"
-            data-testid="continue"
-            style={primaryBtn}
-            onClick={() =>
-              onResult({
-                type: exercise.type,
-                correct: picked === exercise.answerId,
-                grades: [{ id: phrase.id, correct: picked === exercise.answerId }],
-              })
-            }
-          >
-            Continue
-          </button>
-        </div>
-      )}
-    </section>
-  );
-}
-
-function MatchExercise({ exercise, onResult }) {
-  const [leftId, setLeftId] = useState(null);
-  const [done, setDone] = useState({});
-  const [missed, setMissed] = useState({});
-  const [mistakes, setMistakes] = useState(0);
-  const [note, setNote] = useState("");
-  const right = exercise.rightOrder.map((id) => exercise.pairs.find((pair) => pair.id === id));
-  const finished = Object.keys(done).length === exercise.pairs.length;
-
-  function chooseLeft(id) {
-    if (done[id]) return;
-    setLeftId(id);
-    setNote("");
-  }
-
-  function chooseRight(id) {
-    if (done[id] || !leftId) {
-      if (!leftId) setNote("Choose a Tagalog phrase first.");
-      return;
-    }
-    if (leftId === id) {
-      playFile(phraseById.get(id).audio);
-      setDone((prev) => ({ ...prev, [id]: true }));
-      setLeftId(null);
-      setNote("Correct");
-      return;
-    }
-    playFile(phraseById.get(leftId).audio);
-    setMissed((prev) => ({ ...prev, [leftId]: true }));
-    setMistakes((count) => count + 1);
-    setLeftId(null);
-    setNote("Not a match");
-  }
-
-  return (
-    <section aria-live="polite">
-      <p style={kicker}>Match the pairs</p>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-        <div style={{ display: "grid", gap: 8 }}>
-          {exercise.pairs.map((pair) => (
-            <button
-              key={pair.id}
-              type="button"
-              data-testid="match-left"
-              data-pair-id={pair.id}
-              lang="tl"
-              disabled={Boolean(done[pair.id])}
-              onClick={() => chooseLeft(pair.id)}
-              style={{
-                ...matchBtn,
-                ...(leftId === pair.id ? matchOn : null),
-                ...(done[pair.id] ? matchDone : null),
-              }}
-            >
-              {pair.text}
-            </button>
-          ))}
-        </div>
-        <div style={{ display: "grid", gap: 8 }}>
-          {right.map((pair) => (
-            <button
-              key={pair.id}
-              type="button"
-              data-testid="match-right"
-              data-pair-id={pair.id}
-              lang="en"
-              disabled={Boolean(done[pair.id])}
-              onClick={() => chooseRight(pair.id)}
-              style={{ ...matchBtn, ...(done[pair.id] ? matchDone : null) }}
-            >
-              {pair.english}
-            </button>
-          ))}
-        </div>
-      </div>
-      {note && <p style={{ fontWeight: 700 }}>{note}</p>}
-      {finished && (
-        <button
-          type="button"
-          data-testid="continue"
-          style={{ ...primaryBtn, marginTop: 16 }}
-          onClick={() =>
-            onResult({
-              type: "match",
-              correct: mistakes === 0,
-              grades: exercise.pairs.map((pair) => ({ id: pair.id, correct: !missed[pair.id] })),
-            })
-          }
-        >
-          Continue
-        </button>
-      )}
-    </section>
-  );
-}
-
-function FlashExercise({ exercise, onResult }) {
-  const [revealed, setRevealed] = useState(false);
-  const phrase = phraseById.get(exercise.phraseId);
-
-  function rate(knew) {
-    onResult({
-      type: "flashcard",
-      correct: knew,
-      grades: [{ id: phrase.id, correct: knew }],
-    });
-  }
-
-  return (
-    <section>
-      <p style={kicker}>Flashcard</p>
-      <div style={promptCard}>
-        <div lang="tl" style={{ fontSize: "1.6rem", fontWeight: 800 }}>
-          {phrase.text}
-        </div>
-        {revealed && <div style={{ marginTop: 8, color: "#94a3b8" }}>{phrase.english}</div>}
-      </div>
-      <button type="button" data-testid="play-audio" aria-label={`Play audio: ${phrase.text}`} onClick={() => playFile(phrase.audio)} style={{ ...secondaryBtn, marginBottom: 10 }}>
-        Play audio
-      </button>
-      {!revealed ? (
-        <button
-          type="button"
-          data-testid="show-meaning"
-          style={primaryBtn}
-          onClick={() => {
-            setRevealed(true);
-            playFile(phrase.audio);
-          }}
-        >
-          Show meaning
-        </button>
-      ) : (
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-          <button type="button" data-testid="didnt-know" style={secondaryBtn} onClick={() => rate(false)}>
-            Didn&apos;t know
-          </button>
-          <button type="button" data-testid="knew-it" style={primaryBtn} onClick={() => rate(true)}>
-            Knew it
-          </button>
-        </div>
-      )}
-    </section>
-  );
-}
-
 function Phrasebook({ course, favourites, onToggle }) {
   const [query, setQuery] = useState("");
   const [onlyStars, setOnlyStars] = useState(false);
@@ -854,6 +630,7 @@ function Phrasebook({ course, favourites, onToggle }) {
 
   return (
     <main data-screen="phrasebook" style={screen}>
+      <Tarsi size={48} />
       <h1 style={h1}>Phrasebook</h1>
       <p style={{ ...mutedText, marginTop: 0 }}>
         {course.phrases.length} {APP_LANGUAGES.find((item) => item.id === course.lang).name} phrases
@@ -875,9 +652,7 @@ function Phrasebook({ course, favourites, onToggle }) {
           const starred = favourites.includes(phrase.id);
           return (
             <li key={phrase.id} style={phraseRow}>
-              <button type="button" aria-label={`Play audio: ${phrase.text}`} onClick={() => playFile(phrase.audio)} style={speakBtn}>
-                ▶
-              </button>
+              <PlayControl phrase={phrase} size={48} />
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div lang="tl" style={{ fontWeight: 800 }}>
                   {phrase.text}
@@ -885,7 +660,7 @@ function Phrasebook({ course, favourites, onToggle }) {
                 <div style={tiny}>{phrase.english}</div>
                 <div style={tiny}>
                   {phrase.unitTitle}
-                  {phrase.variant ? ` · ${phrase.variant}` : ""}
+                  {plainVariant(phrase.variant) ? ` · ${plainVariant(phrase.variant)}` : ""}
                 </div>
               </div>
               <button
@@ -982,7 +757,7 @@ function MoreScreen({ profile, langProfile, course, minutes, onGoal, onImported 
       </div>
       {message && <p style={{ color: "#86efac" }}>{message}</p>}
       {error && <p style={errorText}>{error}</p>}
-      <p style={mutedText}>Review uses a Leitner box: daily, 2 days, 4 days, weekly, then mastered. Each language has its own boxes.</p>
+      <p style={mutedText}>Phrases to review come back after a day, then 2 days, 4 days, and a week. After that they are mastered. Each language keeps its own list.</p>
       <p>
         <Link href={`/learn/${course.lang}`} style={{ color: "#fbbf24" }}>
           Open the {APP_LANGUAGES.find((item) => item.id === course.lang).name} phrase list
@@ -996,9 +771,9 @@ function CompleteScreen({ result, profile, langProfile, minutes, onMap, onReview
   const goal = profile.dailyGoalMin;
   return (
     <main data-screen="complete" style={{ ...screen, textAlign: "center" }}>
-      <p style={{ fontSize: "3rem", margin: "12px 0" }} aria-hidden="true">
-        🎉
-      </p>
+      <div style={{ display: "flex", justifyContent: "center" }}>
+        <Tarsi message="Galing! Great job." />
+      </div>
       <h1 style={h1}>{result.kind === "review" ? "Review complete" : "Lesson complete"}</h1>
       <p style={mutedText}>{result.title}</p>
       <div style={completeGrid}>
@@ -1060,7 +835,7 @@ const shell = {
   justifyContent: "center",
 };
 const column = { width: "100%", maxWidth: 480, minHeight: "100vh", position: "relative" };
-const screen = { padding: "16px 16px 108px" };
+const screen = { padding: "16px 16px 200px" };
 const topBar = { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 };
 const logo = { color: "#fff", textDecoration: "none", fontWeight: 800, fontSize: "1.35rem" };
 const h1 = { fontSize: "1.55rem", lineHeight: 1.15, margin: "8px 0 4px" };
@@ -1075,7 +850,10 @@ const track = { height: 8, borderRadius: 999, background: "rgba(255,255,255,0.08
 const fill = { height: "100%", background: "#fbbf24", borderRadius: 999 };
 const chip = { borderRadius: 999, border: "1px solid rgba(255,255,255,0.16)", background: "transparent", color: "#e2e8f0", padding: "8px 12px", fontWeight: 700, minHeight: 44 };
 const chipOn = { background: "#fbbf24", color: "#0f172a", borderColor: "#fbbf24" };
-const langCard = { border: "1px solid rgba(255,255,255,0.12)", background: "rgba(255,255,255,0.05)", color: "#e2e8f0", borderRadius: 14, padding: "8px 12px", display: "grid", gap: 2 };
+const langCard = { border: "2px solid rgba(255,255,255,0.16)", background: "rgba(255,255,255,0.06)", color: "#fff", borderRadius: 18, padding: "14px 18px", display: "grid", gap: 2, minHeight: 72, cursor: "pointer", textAlign: "left" };
+const langCardOn = { borderColor: "#fbbf24", background: "rgba(251,191,36,0.14)" };
+const startHere = { color: "#0f172a", background: "#fbbf24", fontWeight: 800, fontSize: "0.75rem", borderRadius: 999, padding: "4px 10px", marginBottom: 6 };
+const lockHint = { color: "#e2e8f0", fontSize: "0.75rem", fontWeight: 700, textAlign: "center", marginTop: 6, lineHeight: 1.3 };
 const primaryBtn = { width: "100%", minHeight: 52, border: 0, borderRadius: 999, background: "#fbbf24", color: "#0f172a", fontWeight: 800, fontSize: "1rem", cursor: "pointer" };
 const secondaryBtn = { width: "100%", minHeight: 48, borderRadius: 999, border: "1px solid rgba(255,255,255,0.16)", background: "rgba(255,255,255,0.06)", color: "#fff", fontWeight: 700, cursor: "pointer" };
 const textBtn = { background: "none", border: 0, color: "#cbd5e1", fontWeight: 700, padding: "10px 0", minHeight: 44, cursor: "pointer" };
@@ -1084,28 +862,17 @@ const reviewRow = { width: "100%", marginTop: 10, padding: "12px 14px", borderRa
 const pill = { minWidth: 28, height: 28, borderRadius: 999, background: "#fbbf24", color: "#0f172a", fontWeight: 800, display: "inline-flex", alignItems: "center", justifyContent: "center" };
 const sectionLabel = { color: "#fbbf24", fontSize: "0.78rem", letterSpacing: "0.14em", textTransform: "uppercase", margin: "0 0 8px" };
 const unitTitle = { fontSize: "1rem", margin: "0 0 8px" };
-const path = { display: "flex", flexDirection: "column", alignItems: "center" };
+const path = { display: "flex", flexDirection: "column", alignItems: "center", paddingBottom: 48 };
 const connector = { width: 4, height: 18 };
 const node = { width: 92, minHeight: 72, borderRadius: 24, border: "2px solid rgba(251,191,36,0.45)", background: "rgba(15,23,42,0.35)", color: "#fff", display: "grid", placeItems: "center", gap: 2, cursor: "pointer" };
 const nodeCurrent = { background: "#fbbf24", color: "#0f172a", borderColor: "#fbbf24" };
 const nodeDone = { background: "rgba(134,239,172,0.18)", borderColor: "#86efac" };
-const nodeLocked = { opacity: 0.45, cursor: "not-allowed" };
-const promptCard = { background: "rgba(255,255,255,0.06)", borderRadius: 20, padding: "22px 16px", textAlign: "center", fontSize: "1.35rem", fontWeight: 800, margin: "8px 0 16px" };
-const playBtn = { width: 96, height: 96, borderRadius: "50%", border: 0, background: "#fbbf24", color: "#0f172a", fontSize: "1.8rem", display: "grid", placeItems: "center", margin: "8px auto 18px", cursor: "pointer" };
-const choiceBtn = { width: "100%", textAlign: "left", minHeight: 52, padding: "12px 14px", borderRadius: 16, border: "1px solid rgba(255,255,255,0.14)", background: "rgba(255,255,255,0.05)", color: "#fff", fontWeight: 700, fontSize: "1.02rem", cursor: "pointer" };
-const choiceRight = { ...choiceBtn, background: "rgba(134,239,172,0.2)", borderColor: "#86efac" };
-const choiceWrong = { ...choiceBtn, background: "rgba(252,165,165,0.16)", borderColor: "#fca5a5" };
-const choiceDim = { ...choiceBtn, opacity: 0.55 };
-const matchBtn = { minHeight: 64, borderRadius: 14, border: "1px solid rgba(255,255,255,0.14)", background: "rgba(255,255,255,0.05)", color: "#fff", fontWeight: 700, padding: 8, cursor: "pointer" };
-const matchOn = { borderColor: "#fbbf24", background: "rgba(251,191,36,0.15)" };
-const matchDone = { borderColor: "#86efac", background: "rgba(134,239,172,0.16)", opacity: 0.7 };
+const nodeLocked = { opacity: 0.55, cursor: "not-allowed" };
 const searchInput = { width: "100%", boxSizing: "border-box", borderRadius: 999, border: "1px solid rgba(255,255,255,0.16)", background: "rgba(255,255,255,0.07)", color: "#fff", padding: "12px 16px", fontSize: "1rem" };
 const listReset = { listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 8 };
 const phraseRow = { display: "flex", gap: 10, alignItems: "center", padding: "8px 4px", borderBottom: "1px solid rgba(255,255,255,0.06)" };
-const speakBtn = { width: 44, height: 44, borderRadius: "50%", border: "1px solid rgba(251,191,36,0.35)", background: "rgba(251,191,36,0.15)", color: "#fbbf24", cursor: "pointer", flexShrink: 0 };
 const completeGrid = { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, textAlign: "left", margin: "12px 0 16px" };
 const bigStat = { fontSize: "1.6rem", fontWeight: 900 };
-const leitnerList = { display: "grid", gap: 6, paddingLeft: 18, color: "#e2e8f0" };
 const nav = { position: "fixed", bottom: 0, left: "50%", transform: "translateX(-50%)", width: "min(100%, 480px)", display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 4, padding: "8px 8px calc(8px + env(safe-area-inset-bottom))", background: "rgba(15,23,42,0.94)", borderTop: "1px solid rgba(255,255,255,0.08)", zIndex: 10 };
 const navBtn = { minHeight: 44, border: 0, borderRadius: 12, background: "transparent", color: "#cbd5e1", fontWeight: 700, fontSize: "0.78rem", cursor: "pointer" };
 const navOn = { color: "#0f172a", background: "#fbbf24" };
@@ -1115,4 +882,11 @@ const css = `
   outline-offset: 2px;
 }
 .practice-app button { touch-action: manipulation; }
+@media (prefers-reduced-motion: no-preference) {
+  .tarsi-pop { animation: tarsi-pop 0.6s ease-out; }
+}
+@keyframes tarsi-pop {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
 `;
