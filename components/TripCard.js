@@ -49,36 +49,46 @@ export function TripCards({ ids }) {
       gap: "1rem",
       margin: "0.25rem 0 0.75rem",
     }}>
-      {cards.map((card) => (
-        <article key={card.id} data-trip-card={card.id} style={cardStyle}>
-          <p style={kicker}>Plan your trip</p>
-          {card.photos.map((photo) => (
-            <figure key={photo.src} style={{ margin: 0 }}>
-              <img
-                src={photo.src}
-                width={photo.width}
-                height={photo.height}
-                alt={photo.alt}
-                loading="lazy"
-                style={{ width: "100%", height: "auto", display: "block", borderRadius: "0.85rem" }}
-              />
-              <figcaption style={creditStyle}>
-                Photo: {photo.author}
-                {", "}
-                <a href={photo.sourceUrl} style={creditLink}>{photo.sourceName}</a>
-                {", "}
-                <a href={photo.licenseUrl} style={creditLink}>{photo.license}</a>
-                .
-              </figcaption>
-            </figure>
-          ))}
-          <h3 style={{ color: "#fff", fontSize: "1.25rem", margin: 0 }}>{card.place}</h3>
-          <p style={{ color: "#cbd5e1", lineHeight: 1.5, margin: 0 }}>{card.line}</p>
-          <a href={KLOOK[card.klookKey]} target="_blank" rel="sponsored nofollow noopener" style={buttonStyle}>
-            {`See things to do in ${card.city} on Klook`}
-          </a>
-        </article>
-      ))}
+      {cards.map((card) => {
+        const href = KLOOK[card.klookKey];
+        const label = `See things to do in ${card.city} on Klook`;
+        return (
+          <article key={card.id} data-trip-card={card.id} style={cardStyle}>
+            <p style={kicker}>Plan your trip</p>
+            {card.photos.map((photo) => (
+              <figure key={photo.src} style={{ margin: 0 }}>
+                <a href={href} target="_blank" rel="sponsored nofollow noopener" aria-label={label} style={{ display: "block" }}>
+                  <img
+                    src={photo.src}
+                    width={photo.width}
+                    height={photo.height}
+                    alt={photo.alt}
+                    loading="lazy"
+                    style={{ width: "100%", height: "auto", display: "block", borderRadius: "0.85rem" }}
+                  />
+                </a>
+                <figcaption style={creditStyle}>
+                  Photo: {photo.author}
+                  {", "}
+                  <a href={photo.sourceUrl} style={creditLink}>{photo.sourceName}</a>
+                  {", "}
+                  <a href={photo.licenseUrl} style={creditLink}>{photo.license}</a>
+                  .
+                </figcaption>
+              </figure>
+            ))}
+            <h3 style={{ color: "#fff", fontSize: "1.25rem", margin: 0 }}>
+              <a href={href} target="_blank" rel="sponsored nofollow noopener" aria-label={label} style={{ color: "inherit", textDecoration: "none" }}>
+                {card.place}
+              </a>
+            </h3>
+            <p style={{ color: "#cbd5e1", lineHeight: 1.5, margin: 0 }}>{card.line}</p>
+            <a href={href} target="_blank" rel="sponsored nofollow noopener" style={buttonStyle}>
+              {label}
+            </a>
+          </article>
+        );
+      })}
     </div>
   );
 }
