@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AffiliateDisclosure, KlookLink } from "../../../components/KlookLink";
+import { TripCards } from "../../../components/TripCard";
 import { RelatedGuides } from "../../../components/RelatedGuides";
 import SiteFooter from "../../../components/SiteFooter";
 import { KLOOK } from "../../../lib/klook.mjs";
@@ -196,6 +197,7 @@ export default function Page() {
           <KlookLink href={KLOOK.bacolod}>{"things to do in Bacolod"}</KlookLink>
           {"."}
         </p>
+        <TripCards ids={["iloilo", "bacolod"]} />
         <AffiliateDisclosure />
         <SectionHeading icon="🤝">{"Making friends"}</SectionHeading>
         <Phrase tagalog="Ano ang imo ngalan?" pron="ah-NOH ang EE-moh NGAH-lan" meaning="What is your name?" />

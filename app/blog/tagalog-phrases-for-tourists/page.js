@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AffiliateDisclosure, KlookLink } from "../../../components/KlookLink";
+import { TripCards } from "../../../components/TripCard";
 import { RelatedGuides } from "../../../components/RelatedGuides";
 import SiteFooter from "../../../components/SiteFooter";
 import { KLOOK } from "../../../lib/klook.mjs";
@@ -159,6 +160,7 @@ export default function TagalogPhrasesForTouristsPage() {
           <KlookLink href={KLOOK.manila}>things to do in Manila</KlookLink>
           {" "}— Intramuros, the bay, and day trips out of the city.
         </p>
+        <TripCards ids={["manila"]} />
         <AffiliateDisclosure />
 
         <SectionHeading icon="💡">One last tip</SectionHeading>
