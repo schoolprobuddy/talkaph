@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { AffiliateDisclosure } from "../../../components/KlookLink";
+import { AffiliateDisclosure, KlookLink } from "../../../components/KlookLink";
 import { TripCards } from "../../../components/TripCard";
 import { RelatedGuides } from "../../../components/RelatedGuides";
 import SiteFooter from "../../../components/SiteFooter";
+import { KLOOK } from "../../../lib/klook.mjs";
 import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = {
@@ -202,7 +203,11 @@ export default function Page() {
         </p>
         <SectionHeading icon="🌊">{"Out on the islands"}</SectionHeading>
         <p style={P}>
-          {"Cebu is a jumping-off point for some of the best day trips in the Philippines: island hopping off Mactan, the sardine run at Moalboal, canyoneering down to Kawasan Falls, or slower days on Bantayan and Malapascua. A few last phrases come in handy here. When you are ready to book the day around them, start with things to do in Cebu. If Bohol is on the same trip, things to do in Bohol is the matching page."}
+          {"Cebu is a jumping-off point for some of the best day trips in the Philippines: island hopping off Mactan, the sardine run at Moalboal, canyoneering down to Kawasan Falls, or slower days on Bantayan and Malapascua. A few last phrases come in handy here. When you are ready to book the day around them, start with "}
+          <KlookLink href={KLOOK.cebu}>{"things to do in Cebu"}</KlookLink>
+          {". If Bohol is on the same trip, "}
+          <KlookLink href={KLOOK.bohol}>{"things to do in Bohol"}</KlookLink>
+          {" is the matching page."}
         </p>
         <TripCards ids={["cebu", "bohol"]} />
         <AffiliateDisclosure />

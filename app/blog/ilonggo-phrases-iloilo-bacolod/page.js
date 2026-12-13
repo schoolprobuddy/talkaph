@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { AffiliateDisclosure } from "../../../components/KlookLink";
+import { AffiliateDisclosure, KlookLink } from "../../../components/KlookLink";
 import { TripCards } from "../../../components/TripCard";
 import { RelatedGuides } from "../../../components/RelatedGuides";
 import SiteFooter from "../../../components/SiteFooter";
+import { KLOOK } from "../../../lib/klook.mjs";
 import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = {
@@ -190,7 +191,11 @@ export default function Page() {
           {" both work."}
         </p>
         <p style={P}>
-          {"Travelling between the two cities is easy. Fast ferries cross the Guimaras Strait between Iloilo and Bacolod several times a day, and the trip takes roughly an hour. Guimaras itself is only a short boat ride from Iloilo City and makes a lovely day trip. For tours and the ferry, see things to do in Iloilo and things to do in Bacolod."}
+          {"Travelling between the two cities is easy. Fast ferries cross the Guimaras Strait between Iloilo and Bacolod several times a day, and the trip takes roughly an hour. Guimaras itself is only a short boat ride from Iloilo City and makes a lovely day trip. For tours and the ferry, see "}
+          <KlookLink href={KLOOK.iloilo}>{"things to do in Iloilo"}</KlookLink>
+          {" and "}
+          <KlookLink href={KLOOK.bacolod}>{"things to do in Bacolod"}</KlookLink>
+          {"."}
         </p>
         <TripCards ids={["iloilo", "bacolod"]} />
         <AffiliateDisclosure />

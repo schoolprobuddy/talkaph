@@ -419,22 +419,22 @@ if [[ "$BASE" == "https://talkaph.com" ]]; then
 fi
 
 # Travel-guide trip cards: local photos, credits, and sponsored Klook buttons.
-check_guide_card() { # path button-text
+check_guide_card() { # path button-text in-text-link
   local html
   html=$(curl -s "$BASE$1")
-  if [[ "$html" == *"$2"* && "$html" == *'rel="sponsored nofollow noopener"'* && "$html" == *'aid=125678'* && "$html" == *'loading="lazy"'* && "$html" == *'Plan your trip'* && "$html" == *'Wikimedia Commons'* && "$html" == *'alt="'* ]]; then
-    echo "PASS $1 trip card"
+  if [[ "$html" == *"$2"* && "$html" == *">$3</a>"* && "$html" == *'rel="sponsored nofollow noopener"'* && "$html" == *'aid=125678'* && "$html" == *'loading="lazy"'* && "$html" == *'Plan your trip'* && "$html" == *'Wikimedia Commons'* && "$html" == *'alt="'* ]]; then
+    echo "PASS $1 trip card and in-text link"
     pass=$((pass+1))
   else
-    echo "FAIL $1 trip card"
+    echo "FAIL $1 trip card or in-text link"
     fail=$((fail+1))
   fi
 }
-check_guide_card /blog/tagalog-phrases-for-tourists "See things to do in Manila on Klook"
-check_guide_card /blog/cebuano-phrases-for-cebu-trip "See things to do in Cebu on Klook"
-check_guide_card /blog/cebuano-phrases-for-cebu-trip "See things to do in Bohol on Klook"
-check_guide_card /blog/ilonggo-phrases-iloilo-bacolod "See things to do in Iloilo on Klook"
-check_guide_card /blog/ilonggo-phrases-iloilo-bacolod "See things to do in Bacolod on Klook"
+check_guide_card /blog/tagalog-phrases-for-tourists "See things to do in Manila on Klook" "things to do in Manila"
+check_guide_card /blog/cebuano-phrases-for-cebu-trip "See things to do in Cebu on Klook" "things to do in Cebu"
+check_guide_card /blog/cebuano-phrases-for-cebu-trip "See things to do in Bohol on Klook" "things to do in Bohol"
+check_guide_card /blog/ilonggo-phrases-iloilo-bacolod "See things to do in Iloilo on Klook" "things to do in Iloilo"
+check_guide_card /blog/ilonggo-phrases-iloilo-bacolod "See things to do in Bacolod on Klook" "things to do in Bacolod"
 for img in manila-fort-santiago cebu-kawasan-falls bohol-chocolate-hills bohol-philippine-tarsier iloilo-miagao-church bacolod-the-ruins; do
   meta=$(curl -s -o /dev/null -w '%{http_code} %{size_download}' "$BASE/images/guides/${img}.webp")
   code=${meta%% *}
