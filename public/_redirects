@@ -6,6 +6,7 @@
 # www → apex is a 301 in worker/index.mjs. _redirects cannot see the hostname.
 
 /about/                                /about                                308
+/app/                                  /app                                  308
 /blog/                                 /blog                                 308
 /contribute/                           /contribute                           308
 /learn/                                /learn                                308
